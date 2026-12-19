@@ -4,818 +4,833 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#21172d">
-<title>Sanjay & Dr. Kunica | Lavender Dream</title>
+<meta name="theme-color" content="#21152f">
+<title>Kunica | A Lavender Dream Wedding</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --lavender:#d9c3f2;
-  --lilac:#b99bdc;
-  --silver:#e8e3ef;
+:root {
+  --night:#21152f;
+  --deep:#302044;
+  --purple:#76618f;
+  --lavender:#c9b8df;
+  --silver:#e8e2ef;
   --pearl:#fffaff;
-  --deep:#21172d;
-  --soft:#392b49;
+  --muted:#e3d9ec;
 }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--deep)}
-body{
+
+* { box-sizing:border-box; }
+
+html,body {
+  margin:0;
+  min-height:100%;
+  background:var(--night);
   color:var(--pearl);
-  font-family:'Playfair Display',serif;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
 }
-button{font-family:'Cinzel',serif;cursor:pointer}
-a{color:inherit}
 
-/* DREAMY BACKGROUND */
-body:before{
-  content:"";
-  position:fixed;inset:0;z-index:-1;
+body {
   background:
-    radial-gradient(ellipse at 15% 15%,#a987c844,transparent 38%),
-    radial-gradient(ellipse at 85% 80%,#d6c0ee33,transparent 38%),
-    linear-gradient(145deg,#21172d,#30223e 55%,#191323);
+    radial-gradient(ellipse at 50% 15%,rgba(192,164,222,.22),transparent 45%),
+    linear-gradient(145deg,#1d1428,#352447 55%,#21152f);
 }
 
-/* FLOATING FLOWERS */
-.flower{
+button { font:inherit; }
+
+#intro {
   position:fixed;
-  z-index:0;
-  pointer-events:none;
-  opacity:.22;
-  color:#eadcf8;
-  animation:floatFlower 12s ease-in-out infinite;
-}
-.flower.one{top:12%;left:5%;font-size:27px}
-.flower.two{top:72%;right:7%;font-size:35px;animation-delay:3s}
-.flower.three{top:42%;right:4%;font-size:20px;animation-delay:5s}
-.flower.four{bottom:10%;left:8%;font-size:25px;animation-delay:2s}
-@keyframes floatFlower{
-  0%,100%{transform:translateY(0) rotate(0deg)}
-  50%{transform:translateY(-20px) rotate(15deg)}
-}
-
-/* ENTRANCE */
-#intro{
-  min-height:100svh;
-  display:grid;
-  place-items:center;
-  position:relative;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   overflow:hidden;
   background:
-    radial-gradient(ellipse at center,#806a9a 0%,#40304f 45%,#1b1425 100%);
+    radial-gradient(ellipse at center,rgba(206,183,229,.22),transparent 48%),
+    linear-gradient(145deg,#20152c,#49345d 55%,#21152f);
+  transition:opacity 1.5s ease,visibility 1.5s ease;
 }
-#intro:before{
-  content:"";
-  position:absolute;
-  inset:18px;
-  border:1px solid #e7d8f4aa;
-  outline:1px solid #e7d8f433;
-  outline-offset:8px;
+
+#intro.hidden {
+  opacity:0;
+  visibility:hidden;
   pointer-events:none;
 }
-#intro:after{
-  content:"✦  ❀  ✦";
+
+.intro-glow {
   position:absolute;
-  top:8%;
-  width:100%;
-  text-align:center;
-  color:#e8d8f7;
-  letter-spacing:18px;
-  font-size:19px;
-  opacity:.7;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(255,255,255,.13),transparent 38%),
+    radial-gradient(circle at 15% 20%,rgba(216,193,238,.18),transparent 25%),
+    radial-gradient(circle at 85% 80%,rgba(216,193,238,.16),transparent 25%);
 }
-.palace-doors{
+
+.door-frame {
+  position:absolute;
+  width:min(88vw,520px);
+  height:min(76vh,650px);
+  border:2px solid rgba(235,225,245,.75);
+  border-radius:220px 220px 8px 8px;
+  box-shadow:0 0 30px rgba(222,203,241,.3),inset 0 0 35px rgba(255,255,255,.12);
+  overflow:hidden;
+}
+
+.door-frame:before {
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:1px solid rgba(238,228,248,.55);
+  border-radius:205px 205px 5px 5px;
+  z-index:3;
+  pointer-events:none;
+}
+
+.door-center {
   position:absolute;
   inset:0;
   display:flex;
-  perspective:1800px;
-  z-index:1;
+  perspective:1200px;
+  z-index:2;
 }
-.door{
+
+.door {
+  position:relative;
   width:50%;
   height:100%;
   background:
-    linear-gradient(135deg,#66517b,#382a4a 45%,#251a33);
-  border:3px solid #d4c0e8;
-  box-shadow:inset 0 0 45px #120c1c;
-  transition:transform 3s cubic-bezier(.7,0,.2,1);
-  position:relative;
+    linear-gradient(135deg,rgba(255,255,255,.12),transparent 35%),
+    linear-gradient(90deg,#8e78a8,#574267 55%,#806b98);
+  border:1px solid rgba(246,237,255,.7);
+  box-shadow:inset 0 0 35px rgba(20,10,35,.35);
+  transition:transform 2.8s cubic-bezier(.72,0,.2,1);
 }
-.door:before{
+
+.door.left {
+  transform-origin:left center;
+  border-right:2px solid rgba(246,237,255,.8);
+}
+
+.door.right {
+  transform-origin:right center;
+  border-left:2px solid rgba(246,237,255,.8);
+}
+
+.door:before {
   content:"";
   position:absolute;
-  inset:8%;
-  border:1px solid #d8c5eb88;
-  border-radius:48% 48% 4px 4px;
-  box-shadow:inset 0 0 30px #c6a9e622;
+  inset:22px 13px;
+  border:1px solid rgba(241,230,250,.65);
+  border-radius:150px 150px 5px 5px;
 }
-.door:after{
-  content:"✦";
-  position:absolute;
-  top:43%;
-  color:#e8d9f7;
-  font-size:35px;
-  text-shadow:0 0 20px #fff;
-}
-.door:first-child{
-  transform-origin:left;
-  background-image:linear-gradient(90deg,#514064,#79648e,#443450);
-}
-.door:last-child{
-  transform-origin:right;
-  background-image:linear-gradient(90deg,#443450,#79648e,#514064);
-}
-#intro.open .door:first-child{transform:rotateY(-110deg)}
-#intro.open .door:last-child{transform:rotateY(110deg)}
 
-.intro-content{
+.door:after {
+  content:"✧";
   position:absolute;
-  z-index:3;
+  top:38%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:34px;
+  color:#f6edf9;
+  text-shadow:0 0 15px white;
+}
+
+.door-handle {
+  position:absolute;
+  top:53%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#eee3f7;
+  box-shadow:0 0 12px white;
+}
+
+.left .door-handle { right:15px; }
+.right .door-handle { left:15px; }
+
+#intro.opening .door.left { transform:rotateY(-112deg); }
+#intro.opening .door.right { transform:rotateY(112deg); }
+
+.intro-copy {
+  position:absolute;
+  z-index:5;
   text-align:center;
+  width:90%;
   padding:20px;
-  text-shadow:0 3px 20px #100918;
+  text-shadow:0 2px 15px #1b1025;
+  transition:opacity .8s ease;
 }
-.intro-content h1{
-  font:clamp(52px,12vw,90px) 'Pinyon Script',cursive;
-  color:var(--lavender);
-  margin:18px 0;
+
+#intro.opening .intro-copy { opacity:0; }
+
+.intro-copy .small {
+  font-family:'Cinzel',serif;
+  letter-spacing:5px;
+  font-size:11px;
+  color:#e8dff0;
 }
-.eyebrow{
-  font:10px 'Cinzel',serif;
+
+.intro-copy h1 {
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(34px,8vw,55px);
+  line-height:1.2;
+  margin:16px 0 8px;
+  color:#fffaff;
+}
+
+.intro-copy .subtitle {
+  font-family:'Cinzel',serif;
   letter-spacing:3px;
-  color:#e6d5f7;
-}
-.silverline{
-  width:105px;
-  border-top:1px solid #e5d5f2;
-  margin:20px auto;
-  box-shadow:0 0 10px #e5d5f2;
-}
-.enter-button{
-  background:linear-gradient(120deg,#b49acb,#f4eafa,#b49acb);
-  border:1px solid #f7edff;
-  color:#30213e;
-  padding:14px 24px;
-  letter-spacing:2px;
-  box-shadow:0 0 22px #d9c3f255;
+  color:#e5d6f1;
+  font-size:12px;
 }
 
-/* DATE HIGHLIGHT */
-.date-highlight{
-  display:inline-block;
-  padding:8px 13px;
-  border:1px solid #e4d4f399;
-  border-radius:3px;
-  background:linear-gradient(110deg,#d9c3f222,#fffaff44,#d9c3f222);
-  color:#fff2ff;
-  text-shadow:0 0 8px #e5cfff,0 0 17px #d9c3f2;
-  box-shadow:0 0 13px #d9c3f244;
-  animation:dateGlitter 2.5s ease-in-out infinite;
-}
-@keyframes dateGlitter{
-  0%,100%{box-shadow:0 0 8px #d9c3f222}
-  50%{box-shadow:0 0 20px #e8d8ff99}
+.enter-btn {
+  margin-top:34px;
+  padding:13px 30px;
+  border:1px solid #e8dff0;
+  color:#fffaff;
+  background:rgba(255,255,255,.1);
+  border-radius:30px;
+  letter-spacing:3px;
+  font-family:'Cinzel',serif;
+  font-size:11px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,255,255,.12);
 }
 
-/* MAIN INVITATION */
-#palace{
+.enter-btn:active { transform:scale(.97); }
+
+.sparkle {
+  position:absolute;
+  color:#f7efff;
+  opacity:.7;
+  animation:twinkle 3s infinite ease-in-out;
+  pointer-events:none;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity:.2; transform:scale(.8); }
+  50% { opacity:1; transform:scale(1.25); }
+}
+
+#palace {
+  min-height:100vh;
   display:none;
-  min-height:100svh;
+  padding:22px 16px 35px;
   position:relative;
-  background:
-    radial-gradient(ellipse at top,#68527c 0%,#30223e 55%,#1b1425 100%);
+  overflow:hidden;
 }
-#palace.visible{
-  display:flex;
-  flex-direction:column;
+
+#palace.visible { display:block; }
+
+#palace:before,#palace:after {
+  content:"✧";
+  position:fixed;
+  color:rgba(238,223,250,.15);
+  font-size:180px;
+  pointer-events:none;
 }
-.topbar{
+
+#palace:before { top:8%;left:-45px; }
+#palace:after { bottom:5%;right:-45px; }
+
+.topbar {
+  max-width:650px;
+  margin:0 auto 14px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:17px 18px;
-  border-bottom:1px solid #d9c3f255;
-  background:#21172ddd;
-  flex-shrink:0;
-  position:relative;
-  z-index:2;
-}
-.brand{
-  font:17px 'Cinzel',serif;
-  color:var(--lavender);
-}
-.counter{
-  font:10px 'Cinzel',serif;
+  color:#e7d9f2;
+  font-family:'Cinzel',serif;
+  font-size:10px;
   letter-spacing:2px;
-  color:#e4d5f2;
 }
 
-/* CHAMBERS */
-.chamber{
-  display:none;
-  flex:1;
-  min-height:70svh;
-  padding:35px 20px 25px;
-  text-align:center;
+#counter { color:#d6c5e6; }
+
+.music-btn {
+  border:1px solid rgba(235,222,246,.55);
+  background:rgba(255,255,255,.07);
+  color:#fffaff;
+  border-radius:22px;
+  padding:8px 13px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.book {
+  width:min(100%,650px);
+  min-height:calc(100vh - 110px);
+  margin:auto;
+  position:relative;
+  border:1px solid rgba(229,215,243,.45);
+  border-radius:230px 230px 12px 12px;
+  padding:clamp(30px,7vw,58px) clamp(18px,6vw,45px) 35px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(220,199,240,.16),transparent 55%),
+    linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  box-shadow:0 0 40px rgba(10,5,20,.22),inset 0 0 35px rgba(255,255,255,.035);
+  display:flex;
   align-items:center;
   justify-content:center;
-  flex-direction:column;
+}
+
+.book:before {
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(230,216,244,.25);
+  border-radius:218px 218px 8px 8px;
+  pointer-events:none;
+}
+
+.chamber {
+  width:100%;
+  text-align:center;
+  display:none;
   position:relative;
   z-index:1;
+  animation:appear 1s ease both;
 }
-.chamber.active{
-  display:flex;
-  animation:fade 1.4s ease both;
+
+.chamber.active { display:block; }
+
+@keyframes appear {
+  from { opacity:0;transform:translateY(13px); }
+  to { opacity:1;transform:translateY(0); }
 }
-@keyframes fade{
-  from{opacity:0;transform:translateY(9px)}
-  to{opacity:1;transform:translateY(0)}
+
+.ornament {
+  color:#e8d9f4;
+  font-size:25px;
+  margin:0 0 14px;
+  letter-spacing:8px;
 }
-.chamber h2{
-  font:clamp(36px,8vw,60px) 'Pinyon Script',cursive;
-  color:var(--lavender);
+
+.eyebrow {
+  font-family:'Cinzel',serif;
+  color:#d8c5e9;
+  letter-spacing:3px;
+  font-size:10px;
+  margin-bottom:16px;
+  text-transform:uppercase;
+}
+
+h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,7vw,43px);
   font-weight:400;
-  margin:16px 0;
-  text-shadow:0 0 15px #d9c3f255;
-}
-.chamber p{
-  max-width:570px;
-  line-height:1.9;
-  font-size:16px;
-  color:#f7efff;
-}
-.names{
-  font:clamp(65px,13vw,100px) 'Pinyon Script',cursive;
-  color:var(--lavender);
+  color:#fffaff;
+  margin:8px 0 18px;
   line-height:1.2;
 }
-.names small{
-  display:block;
-  font:italic 25px 'Playfair Display',serif;
-  color:var(--pearl);
-}
-.panel{
-  width:min(100%,570px);
-  padding:25px 18px;
-  border:1px solid #dfcbed99;
-  background:linear-gradient(140deg,#ffffff12,#d9c3f21a);
-  box-shadow:inset 0 0 35px #e7d6f512,0 8px 35px #130d1d33;
-  backdrop-filter:blur(5px);
-}
-.divine-image{
-  display:block;
-  width:100%;
-  max-width:510px;
-  height:auto;
-  max-height:48svh;
-  object-fit:contain;
-  margin:20px auto;
-  border-radius:5px;
-}
-.chamber.active .divine-image{
-  animation:cinematicZoom var(--duration,10s) ease-in-out both;
-}
-@keyframes cinematicZoom{
-  from{transform:scale(1)}
-  to{transform:scale(1.05)}
-}
 
-/* EVENT PAGES */
-.event-chamber{
-  flex:1;
-  min-height:0;
-  width:100%;
-  padding:clamp(12px,2.5svh,24px) 16px;
-  justify-content:center;
-  align-items:center;
-}
-.event-chamber h2{
-  margin:clamp(5px,1.2svh,12px) 0;
-  line-height:1.1;
-}
-.event-tagline{
-  color:#ead9f8;
-  font:italic 15px 'Playfair Display',serif;
-  line-height:1.6;
-  margin:5px auto 14px;
-  max-width:450px;
-  text-shadow:0 2px 10px #000;
-}
-.event-chamber .panel{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:clamp(13px,2svh,20px) 16px;
-}
-.event-time{
-  order:-2;
-  display:inline-block;
-  margin:0 auto 10px;
-  padding:8px 20px;
-  border:1px solid #e5d5f299;
-  background:linear-gradient(110deg,#d9c3f222,#fffaff55,#d9c3f222);
-  color:#fff2ff;
-  font:14px 'Cinzel',serif;
-  letter-spacing:2px;
-  text-shadow:0 0 12px #e5d5f2;
-  box-shadow:0 0 12px #d9c3f244;
-}
-.event-title{
-  order:-1;
-  font:15px 'Cinzel',serif;
-  letter-spacing:2px;
-  color:var(--lavender);
-  margin:0 auto 8px;
-}
-.event-chamber .divine-image{
-  max-height:clamp(95px,17svh,165px);
-  width:100%;
-  object-fit:contain;
-  margin:8px auto;
-}
-.event-chamber .panel p{
+h3 {
+  font-family:'Cinzel',serif;
+  font-weight:400;
   font-size:13px;
-  line-height:1.5;
-  margin:5px auto;
-}
-.event-chamber .silverline{margin:9px auto}
-.address-label{
-  font:10px 'Cinzel',serif;
   letter-spacing:2px;
-  color:var(--lavender);
-  margin-top:12px;
+  color:#e5d8ef;
+  margin:10px 0;
 }
-.event-address{
-  font-size:13px;
-  line-height:1.7;
-  color:#eee2f7;
-  margin:6px auto 9px;
-}
-.map-link{
-  display:inline-block;
-  margin-top:5px;
-  padding:9px 13px;
-  border:1px solid #d9c3f2;
-  color:#f0e4ff;
-  text-decoration:none;
-  font:10px 'Cinzel',serif;
-  letter-spacing:1.3px;
-  transition:background .3s ease;
-}
-.map-link:hover{background:#d9c3f222}
 
-/* CLOSING */
-.replay-button{
-  display:none;
-  margin:25px auto;
-  background:linear-gradient(120deg,#b49acb,#f4eafa,#b49acb);
-  border:1px solid #f7edff;
-  color:#30213e;
-  padding:14px 25px;
-  letter-spacing:2px;
+p {
+  color:#f0e9f5;
+  font-size:14px;
+  line-height:1.9;
+  margin:10px 0;
 }
-#palace.finished .replay-button{display:block}
 
-#pauseIndicator{
-  position:fixed;
-  inset:0;
-  z-index:8;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  pointer-events:none;
-  background:#0005;
-  font:13px 'Cinzel',serif;
-  letter-spacing:3px;
-  color:var(--lavender);
-  text-shadow:0 2px 12px #000;
-}
-#palace.paused ~ #pauseIndicator{display:flex}
-
-.music{
-  position:fixed;
-  right:15px;
-  bottom:25px;
-  z-index:10;
-  border:1px solid var(--lavender);
-  border-radius:50%;
-  width:45px;
-  height:45px;
-  background:#30223e;
-  color:var(--lavender);
+.script {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
   font-size:18px;
+  color:#e9dff2;
 }
 
-/* MOBILE ALIGNMENT */
-@media(max-width:480px){
-  .topbar{padding:15px 17px}
-  .chamber{padding:22px 15px}
-  .chamber p{font-size:15px}
-  .event-chamber{
-    min-height:calc(100svh - 60px);
-    padding:10px 12px 15px;
-    justify-content:center;
-  }
-  .event-chamber h2{
-    font-size:clamp(36px,9vw,52px);
-    margin:6px 0;
-  }
-  .event-tagline{
-    font-size:14px;
-    line-height:1.45;
-    margin:3px auto 9px;
-  }
-  .event-chamber .panel{padding:12px 11px}
-  .event-time{
-    font-size:14px;
-    padding:7px 17px;
-    margin-bottom:8px;
-  }
-  .event-title{
-    font-size:14px;
-    letter-spacing:1.5px;
-    margin-bottom:6px;
-  }
-  .event-chamber .divine-image{
-    max-height:clamp(90px,15svh,140px);
-    margin:7px auto;
-  }
-  .event-chamber .panel p{
-    font-size:13px;
-    line-height:1.4;
-    margin:4px auto;
-  }
-  .event-chamber .address-label{margin-top:7px}
-  .event-address{
-    font-size:12px;
-    line-height:1.45;
-    margin:4px auto 6px;
-  }
-  .map-link{padding:7px 11px;font-size:9px}
+.panel {
+  margin:20px auto;
+  padding:22px 15px;
+  max-width:470px;
+  border-top:1px solid rgba(228,213,241,.45);
+  border-bottom:1px solid rgba(228,213,241,.45);
+  background:rgba(255,255,255,.035);
 }
-@media(max-height:720px){
-  .event-chamber{padding-top:7px;padding-bottom:7px}
-  .event-chamber .divine-image{max-height:13svh}
-  .event-chamber .panel{padding:9px 11px}
-  .event-tagline{margin-bottom:6px}
+
+.panel p {
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  line-height:1.8;
+}
+
+.silverline {
+  width:65px;
+  height:1px;
+  margin:16px auto;
+  background:linear-gradient(90deg,transparent,#e8dff0,transparent);
+}
+
+.photo {
+  display:block;
+  width:min(100%,340px);
+  max-height:260px;
+  object-fit:cover;
+  border-radius:8px;
+  margin:20px auto;
+  border:1px solid rgba(235,222,246,.6);
+  box-shadow:0 8px 28px rgba(0,0,0,.25);
+}
+
+.event-date {
+  font-family:'Cinzel',serif;
+  color:#f0e5f8;
+  font-size:16px;
+  letter-spacing:2px;
+  margin:12px 0;
+}
+
+.event-time {
+  color:#d9c8e9;
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+.address {
+  font-size:13px;
+  color:#e5d9ed;
+  line-height:1.8;
+  margin:16px auto;
+  max-width:400px;
+}
+
+.map-link {
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 20px;
+  color:#fffaff;
+  text-decoration:none;
+  border:1px solid rgba(231,216,244,.65);
+  border-radius:25px;
+  font-family:'Cinzel',serif;
+  letter-spacing:1px;
+  font-size:10px;
+}
+
+.nav {
+  max-width:650px;
+  margin:18px auto 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+}
+
+.nav button {
+  color:#fffaff;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(230,216,243,.45);
+  border-radius:25px;
+  padding:10px 17px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+.nav button:disabled {
+  opacity:.3;
+  cursor:default;
+}
+
+.dots {
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  margin:17px auto 0;
+  flex-wrap:wrap;
+  max-width:500px;
+}
+
+.dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  border:1px solid #d9c8e9;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+}
+
+.dot.active { background:#eadff4; }
+
+.footer-note {
+  color:#d9cbe6;
+  font-family:'Cinzel',serif;
+  letter-spacing:2px;
+  font-size:9px;
+  margin-top:24px;
+}
+
+@media(max-width:480px) {
+  #palace { padding:14px 10px 25px; }
+  .book { min-height:calc(100vh - 105px);padding:35px 18px 30px; }
+  .topbar { font-size:9px; }
+  p { font-size:13px; }
+  .panel p { font-size:16px; }
+  .nav { gap:7px; }
+  .nav button { padding:9px 13px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="flower one">✿</div>
-<div class="flower two">❀</div>
-<div class="flower three">✧</div>
-<div class="flower four">❀</div>
-
-<!-- LAVENDER PALACE ENTRANCE -->
 <div id="intro">
-  <div class="palace-doors">
-    <div class="door"></div>
-    <div class="door"></div>
+  <div class="intro-glow"></div>
+
+  <span class="sparkle" style="top:12%;left:12%">✧</span>
+  <span class="sparkle" style="top:20%;right:14%;animation-delay:1s">✦</span>
+  <span class="sparkle" style="bottom:17%;left:18%;animation-delay:1.5s">✧</span>
+  <span class="sparkle" style="bottom:12%;right:12%;animation-delay:.5s">✦</span>
+
+  <div class="door-frame">
+    <div class="door-center">
+      <div class="door left"><span class="door-handle"></span></div>
+      <div class="door right"><span class="door-handle"></span></div>
+    </div>
   </div>
-  <div class="intro-content">
-    <div class="eyebrow">A DREAMY CELEBRATION OF LOVE</div>
-    <h1>Sanjay & Dr. Kunica</h1>
-    <div class="silverline"></div>
-    <div class="eyebrow">JANUARY 2027</div>
-    <br><br>
-    <button class="enter-button" onclick="enterPalace()">ENTER THE CELEBRATION ✦</button>
+
+  <div class="intro-copy">
+    <div class="small">A ROYAL INVITATION</div>
+    <h1>Sanjay<br>&amp; Dr. Kunica</h1>
+    <div class="subtitle">A LAVENDER DREAM WEDDING</div>
+    <button class="enter-btn" onclick="enterPalace()">ENTER THE PALACE</button>
+    <p style="font-size:11px;margin-top:15px;color:#e4d9ed">A beautiful celebration awaits</p>
   </div>
 </div>
 
 <main id="palace">
+  <div class="topbar">
+    <span>SANJAY &amp; DR. KUNICA</span>
+    <span id="counter">01 / 09</span>
+    <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ Music On</button>
+  </div>
 
-  <header class="topbar">
-    <div class="brand">S & K</div>
-    <div class="counter" id="counter">CHAMBER 1 / 9</div>
-  </header>
+  <audio id="weddingMusic" loop preload="auto">
+    <source src="wedding-instrumental.mp3" type="audio/mpeg">
+  </audio>
 
-  <!-- CHAMBER 1: DIVINE BLESSINGS -->
-  <section class="chamber active">
-    <div class="eyebrow">WITH DIVINE BLESSINGS</div>
-    <h2>Shiv & Parvati</h2>
-    <div class="panel">
-      <img class="divine-image" src="shiv-parvati-panigrahan.jpg"
-        alt="Shiva and Parvati Panigrahan ceremony"
-        onerror="this.style.display='none'">
-      <p>May the eternal bond of Lord Shiva and Goddess Parvati bless this sacred union with love, devotion and togetherness.</p>
-      <div class="silverline"></div>
-      <div class="eyebrow">A UNION BLESSED BY THE DIVINE</div>
-    </div>
-  </section>
+  <div class="book">
 
-  <!-- CHAMBER 2: WELCOME -->
-  <section class="chamber">
-    <div class="eyebrow">A NEW CHAPTER BEGINS</div>
-    <h2>With immense joy</h2>
-    <p>Together with our families, we warmly invite you to join us as we celebrate the beginning of a beautiful journey. Your presence, blessings and love will make our special moments even more memorable.</p>
-    <div class="names">Sanjay<small>&</small>Dr. Kunica</div>
-    <div class="silverline"></div>
-    <div class="eyebrow">TWO HEARTS · ONE FOREVER</div>
-    <p>18 · 01 · 2027</p>
-  </section>
+    <!-- CHAMBER 1: SHIV & PARVATI -->
+    <section class="chamber active">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">DIVINE BLESSINGS</div>
+      <h2>Shiv &amp; Parvati</h2>
+      <p class="script">With the blessings of the divine,</p>
+      <img class="photo" src="shiv-parvati-panigrahan.jpg" alt="Shiv and Parvati" onerror="this.style.display='none'">
+      <p>May their eternal love bless this new beginning<br>with happiness, harmony and togetherness.</p>
+      <div class="ornament">❀</div>
+    </section>
 
-  <!-- CHAMBER 3: FAMILY -->
-  <section class="chamber">
-    <div class="eyebrow">WITH THE BLESSINGS OF</div>
-    <h2>Our Families</h2>
-    <div class="panel">
-      <p>
-        Mr. Bharat Vidhani<br>
-        Mrs. Anita Bharat Vidhani
-      </p>
-      <div class="silverline"></div>
-      <p>Ms. Kunica B Vidhani</p>
-      <div class="silverline"></div>
-      <p>Mr. Aditya B Vidhani &amp; Family</p>
-    </div>
-  </section>
-
-  <!-- CHAMBER 4: DINNER -->
-  <section class="chamber event-chamber">
-    <div class="eyebrow date-highlight">15 JANUARY 2027 · FRIDAY</div>
-    <h2>Dinner Celebration</h2>
-    <div class="event-tagline">
-      An evening of togetherness, laughter and beautiful beginnings.
-    </div>
-    <div class="panel">
-      <div class="event-time">8:00 PM</div>
-      <div class="event-title">LET'S CELEBRATE TOGETHER</div>
-      <div class="silverline"></div>
-      <p>A lovely evening with family and friends as we begin the wedding celebrations.</p>
-      <div class="address-label">VENUE</div>
-      <div class="event-address">
-        Income Tax Society Community Hall,<br>
-        Rajkot.
+    <!-- CHAMBER 2: WELCOME -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">WITH JOY IN OUR HEARTS</div>
+      <h2>You Are Invited</h2>
+      <p class="script">Together with our families,</p>
+      <div class="panel">
+        <h3>SANJAY</h3>
+        <p class="script">&amp;</p>
+        <h3>DR. KUNICA</h3>
       </div>
-      <a class="map-link" target="_blank" rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&query=Income%20Tax%20Society%20Community%20Hall%2C%20Rajkot">
-        OPEN IN GOOGLE MAPS ↗
-      </a>
-    </div>
-  </section>
+      <p>Request the pleasure of your gracious presence<br>and blessings as we celebrate the beginning<br>of our forever.</p>
+      <div class="ornament">✧</div>
+    </section>
 
-  <!-- CHAMBER 5: HALDI -->
-  <section class="chamber event-chamber">
-    <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
-    <h2>Haldi Ceremony</h2>
-    <div class="event-tagline">
-      A little haldi, a lot of love… and memories painted in sunshine!
-    </div>
-    <div class="panel">
-      <div class="event-time">12:30 PM</div>
-      <div class="event-title">A DAY OF COLOURS & BLESSINGS</div>
-      <div class="silverline"></div>
-      <p>Join us for a joyful celebration filled with traditions, laughter and golden moments.</p>
-      <div class="address-label">VENUE · HOTEL PRASAVA</div>
-      <div class="event-address">Vadodara, Gujarat.</div>
-      <a class="map-link" target="_blank" rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&query=Hotel%20Prasava%2C%20Vadodara">
-        OPEN IN GOOGLE MAPS ↗
-      </a>
-    </div>
-  </section>
+    <!-- CHAMBER 3: FAMILY -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">WITH THE BLESSINGS OF</div>
+      <h2>Our Families</h2>
+      <div class="panel">
+        <p>
+          Mr. Bharat Vidhani<br>
+          Mrs. Anita Bharat Vidhani
+        </p>
+        <div class="silverline"></div>
+        <p>Ms. Kunica B Vidhani</p>
+        <div class="silverline"></div>
+        <p>
+          Mr. Aditya B Vidhani<br>
+          &amp; Vidhani Family
+        </p>
+      </div>
+      <p class="script">Two families, one beautiful celebration.</p>
+      <div class="ornament">❀</div>
+    </section>
 
-  <!-- CHAMBER 6: SANGEET -->
-  <section class="chamber event-chamber">
-    <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
-    <h2>Sangeet</h2>
-    <div class="event-tagline">
-      Thodi masti, thoda pyaar… aaj naachega poora parivaar!
-    </div>
-    <div class="panel">
+    <!-- CHAMBER 4: DINNER CELEBRATION -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">LET THE CELEBRATIONS BEGIN</div>
+      <h2>Dinner Celebration</h2>
+      <div class="event-date">15 JANUARY 2027</div>
+      <div class="event-time">8:00 PM ONWARDS</div>
+      <div class="panel">
+        <h3>VENUE</h3>
+        <p>Income Tax Society Community Hall</p>
+        <p class="address">Rajkot, Gujarat</p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Income%20Tax%20Society%20Community%20Hall%2C%20Rajkot">VIEW LOCATION</a>
+      </div>
+      <p class="script">An evening of warmth, laughter and togetherness.</p>
+    </section>
+
+    <!-- CHAMBER 5: HALDI -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">A TOUCH OF YELLOW, A LOT OF LOVE</div>
+      <h2>Haldi Ceremony</h2>
+      <div class="event-date">17 JANUARY 2027</div>
+      <div class="event-time">12:30 PM ONWARDS</div>
+      <div class="panel">
+        <h3>VENUE</h3>
+        <p>Hotel Prasava</p>
+        <p class="address">Vadodara, Gujarat</p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Prasava%2C%20Vadodara">VIEW LOCATION</a>
+      </div>
+      <p class="script">A little haldi, a little sparkle, endless memories.</p>
+    </section>
+
+    <!-- CHAMBER 6: SANGEET -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">MUSIC • DANCE • CELEBRATION</div>
+      <h2>Sangeet Night</h2>
+      <img class="photo" src="sangeet.jpg.JPG" alt="Sangeet celebration" onerror="this.style.display='none'">
+      <div class="event-date">17 JANUARY 2027</div>
+      <div class="event-time">7:00 PM ONWARDS</div>
+      <div class="panel">
+        <h3>VENUE</h3>
+        <p>Hotel Prasava</p>
+        <p class="address">Vadodara, Gujarat</p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Prasava%2C%20Vadodara">VIEW LOCATION</a>
+      </div>
+      <p class="script">Let's dance our way into forever!</p>
+    </section>
+
+    <!-- CHAMBER 7: ENGAGEMENT -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">A PROMISE OF FOREVER</div>
+      <h2>Engagement</h2>
+      <img class="photo" src="engagement-rings.jpg.JPG" alt="Engagement rings" onerror="this.style.display='none'">
+      <div class="event-date">18 JANUARY 2027</div>
       <div class="event-time">7:00 PM</div>
-      <div class="event-title">AN EVENING OF MUSIC & MAGIC</div>
-      <img class="divine-image" src="sangeet.jpg.JPG"
-        alt="Sangeet celebration" onerror="this.style.display='none'">
-      <p>Get ready for music, dance, laughter and unforgettable memories.</p>
-      <div class="address-label">VENUE · HOTEL PRASAVA</div>
-      <div class="event-address">Vadodara, Gujarat.</div>
-      <a class="map-link" target="_blank" rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&query=Hotel%20Prasava%2C%20Vadodara">
-        OPEN IN GOOGLE MAPS ↗
-      </a>
-    </div>
-  </section>
-
-  <!-- CHAMBER 7: ENGAGEMENT -->
-  <section class="chamber event-chamber">
-    <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
-    <h2>Engagement</h2>
-    <div class="event-tagline">
-      Do dil, ek vaada… aur saath nibhaane ka iraada!
-    </div>
-    <div class="panel">
-      <div class="event-time">7:00 PM</div>
-      <div class="event-title">A PROMISE OF FOREVER</div>
-      <img class="divine-image" src="engagement-rings.jpg.JPG"
-        alt="Engagement rings" onerror="this.style.display='none'">
-      <div class="address-label">VENUE · BARODA BANQUET</div>
-      <div class="event-address">
-        NH Son Avenue, Sardar Estate,<br>
-        New VIP Road, Vadodara.
+      <div class="panel">
+        <h3>VENUE</h3>
+        <p>Baroda Banquet</p>
+        <p class="address">NH Son Avenue, Sardar Estate,<br>New VIP Road, Vadodara, Gujarat</p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">VIEW LOCATION</a>
       </div>
-      <a class="map-link" target="_blank" rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
-        OPEN IN GOOGLE MAPS ↗
-      </a>
-    </div>
-  </section>
+      <p class="script">Two hearts, one beautiful promise.</p>
+    </section>
 
-  <!-- CHAMBER 8: WEDDING -->
-  <section class="chamber event-chamber">
-    <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
-    <h2>The Wedding</h2>
-    <div class="event-tagline">
-      Saat phere, saat vachan, ek janam ka nahi… har janam ka bandhan.
-    </div>
-    <div class="panel">
-      <div class="event-time">10:30 PM</div>
-      <div class="event-title">THE SACRED UNION</div>
-      <img class="divine-image" src="wedding-ceremony.jpg"
-        alt="Wedding ceremony" onerror="this.style.display='none'">
-      <p>With the blessings of our families, we begin our forever.</p>
-      <div class="address-label">VENUE · BARODA BANQUET</div>
-      <div class="event-address">
-        NH Son Avenue, Sardar Estate,<br>
-        New VIP Road, Vadodara.
+    <!-- CHAMBER 8: WEDDING -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">THE DAY OUR FOREVER BEGINS</div>
+      <h2>Wedding Ceremony</h2>
+      <img class="photo" src="wedding-ceremony.jpg" alt="Wedding ceremony" onerror="this.style.display='none'">
+      <div class="event-date">18 JANUARY 2027</div>
+      <div class="event-time">10:30 PM ONWARDS</div>
+      <div class="panel">
+        <h3>VENUE</h3>
+        <p>Baroda Banquet</p>
+        <p class="address">NH Son Avenue, Sardar Estate,<br>New VIP Road, Vadodara, Gujarat</p>
+        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">VIEW LOCATION</a>
       </div>
-      <a class="map-link" target="_blank" rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
-        OPEN IN GOOGLE MAPS ↗
-      </a>
-    </div>
-  </section>
+      <p class="script">Your presence will make our day even more special.</p>
+    </section>
 
-  <!-- CHAMBER 9: CLOSING -->
-  <section class="chamber">
-    <div class="eyebrow">YOUR PRESENCE IS OUR PRESENT</div>
-    <h2>With Love</h2>
-    <div class="names">Sanjay<small>&</small>Dr. Kunica</div>
-    <div class="silverline"></div>
-    <p>With love, we invite you to be part of our forever.</p>
-    <div class="eyebrow">JANUARY 2027</div>
-    <p style="font-size:28px;color:var(--lavender)">♡</p>
-    <button class="replay-button" onclick="replayInvitation()">
-      ↻ REPLAY INVITATION
-    </button>
-  </section>
+    <!-- CHAMBER 9: CLOSING -->
+    <section class="chamber">
+      <div class="ornament">✧ ❀ ✧</div>
+      <div class="eyebrow">WITH LOVE &amp; GRATITUDE</div>
+      <h2>See You There!</h2>
+      <div class="panel">
+        <p class="script">Your blessings are the most precious gift.</p>
+        <div class="silverline"></div>
+        <h3>SANJAY</h3>
+        <p class="script">&amp;</p>
+        <h3>DR. KUNICA</h3>
+      </div>
+      <p>We cannot wait to celebrate<br>these beautiful moments with you.</p>
+      <div class="ornament">❀ ✧ ❀</div>
+      <div class="footer-note">A FOREVER KIND OF LOVE</div>
+      <button class="map-link" onclick="replayInvitation()" style="background:transparent;cursor:pointer">REPLAY INVITATION</button>
+    </section>
 
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn" onclick="changeChamber(-1)" disabled>‹ PREVIOUS</button>
+    <button id="pauseBtn" onclick="togglePause()">PAUSE</button>
+    <button id="nextBtn" onclick="changeChamber(1)">NEXT ›</button>
+  </div>
+
+  <div class="dots" id="dots"></div>
 </main>
 
-<div id="pauseIndicator">Ⅱ &nbsp; PAUSED · TAP TO RESUME</div>
-
-<button class="music" id="musicButton"
-  onclick="toggleMusic()" style="display:none">♫</button>
-
-<audio id="audio" src="wedding-instrumental.mp3"
-  loop preload="auto"></audio>
-
 <script>
-let current=0;
-let playing=false;
-let started=false;
-let timer=null;
-let nextAt=0;
-let remaining=6000;
+const intro = document.getElementById('intro');
+const palace = document.getElementById('palace');
+const music = document.getElementById('weddingMusic');
+const musicButton = document.getElementById('musicButton');
 
-const chambers=[...document.querySelectorAll('.chamber')];
-const palace=document.getElementById('palace');
-const audio=document.getElementById('audio');
+const chambers = Array.from(document.querySelectorAll('.chamber'));
+const counter = document.getElementById('counter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const pauseBtn = document.getElementById('pauseBtn');
+const dotsContainer = document.getElementById('dots');
 
-/* CHAMBER DISPLAY DURATIONS */
-const durations=[
-  6,  // Shiv & Parvati
-  7,  // Welcome
-  9,  // Family
-  8,  // Dinner
-  8,  // Haldi
-  9,  // Sangeet
-  9,  // Engagement
-  11, // Wedding
-  0   // Closing - stays until Replay
-];
+let current = 0;
+let paused = false;
+let autoTimer = null;
+let musicEnabled = true;
+const AUTO_DELAY = 12000;
 
-function render(){
-  chambers.forEach((c,i)=>{
-    c.classList.toggle('active',i===current);
-    c.style.setProperty('--duration',durations[i]+'s');
-  });
+function enterPalace() {
+  intro.classList.add('opening');
 
-  document.getElementById('counter').textContent=
-    `CHAMBER ${current+1} / ${chambers.length}`;
-
-  palace.classList.toggle('finished',current===chambers.length-1);
-}
-
-function scheduleNext(){
-  clearTimeout(timer);
-
-  if(!playing||current===chambers.length-1){
-    if(current===chambers.length-1){
-      playing=false;
-      audio.pause();
-    }
-    return;
+  if (musicEnabled) {
+    music.play().then(() => {
+      musicButton.textContent = '♫ Music On';
+    }).catch(() => {
+      musicButton.textContent = '♫ Music Off';
+    });
   }
 
-  nextAt=Date.now()+remaining;
-
-  timer=setTimeout(()=>{
-    current++;
-    remaining=durations[current]*1000;
-    render();
-    scheduleNext();
-  },remaining);
-}
-
-function pauseInvitation(){
-  if(!started||!playing)return;
-
-  clearTimeout(timer);
-  remaining=Math.max(0,nextAt-Date.now());
-  playing=false;
-  audio.pause();
-  palace.classList.add('paused');
-}
-
-function resumeInvitation(){
-  if(!started||playing||current===chambers.length-1)return;
-
-  playing=true;
-  palace.classList.remove('paused');
-  audio.play().catch(()=>{});
-  scheduleNext();
-}
-
-function togglePlayback(){
-  if(!started||current===chambers.length-1)return;
-  if(playing)pauseInvitation();
-  else resumeInvitation();
-}
-
-function enterPalace(){
-  if(started)return;
-
-  const intro=document.getElementById('intro');
-  intro.classList.add('open');
-
-  audio.play().catch(()=>{});
-
-  setTimeout(()=>{
-    intro.style.display='none';
+  setTimeout(() => {
+    intro.classList.add('hidden');
     palace.classList.add('visible');
-    document.getElementById('musicButton').style.display='block';
-
-    current=0;
-    remaining=durations[0]*1000;
-    started=true;
-    playing=true;
-
-    render();
-    scheduleNext();
-  },2900);
+    showChamber(0);
+    startAuto();
+  }, 2200);
 }
 
-function toggleMusic(){
-  audio.muted=!audio.muted;
-  updateMusic();
+function buildDots() {
+  dotsContainer.innerHTML = '';
+  chambers.forEach((_, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', 'Go to page ' + (index + 1));
+    dot.addEventListener('click', () => {
+      showChamber(index);
+      restartAuto();
+    });
+    dotsContainer.appendChild(dot);
+  });
 }
 
-function updateMusic(){
-  document.getElementById('musicButton').textContent=
-    audio.muted?'×':'♫';
+function showChamber(index) {
+  current = Math.max(0, Math.min(index, chambers.length - 1));
+
+  chambers.forEach((chamber, i) => {
+    chamber.classList.toggle('active', i === current);
+  });
+
+  Array.from(dotsContainer.children).forEach((dot, i) => {
+    dot.classList.toggle('active', i === current);
+  });
+
+  counter.textContent =
+    String(current + 1).padStart(2, '0') + ' / ' +
+    String(chambers.length).padStart(2, '0');
+
+  prevBtn.disabled = current === 0;
+  nextBtn.disabled = current === chambers.length - 1;
+
+  if (current === chambers.length - 1) {
+    stopAuto();
+  }
 }
 
-function replayInvitation(){
-  current=0;
-  remaining=durations[0]*1000;
-  playing=true;
-  started=true;
+function changeChamber(direction) {
+  const next = current + direction;
+  if (next < 0 || next >= chambers.length) return;
 
-  palace.classList.remove('finished','paused');
-
-  audio.currentTime=0;
-  audio.muted=false;
-  updateMusic();
-  audio.play().catch(()=>{});
-
-  render();
-  scheduleNext();
+  showChamber(next);
+  restartAuto();
 }
 
-/* TAP THE PAGE TO PAUSE OR RESUME.
-   MAP LINKS AND BUTTONS KEEP THEIR OWN ACTIONS. */
-palace.addEventListener('click',(event)=>{
-  if(event.target.closest('button,a'))return;
-  togglePlayback();
-});
+function startAuto() {
+  stopAuto();
+  if (paused || current === chambers.length - 1) return;
 
-render();
+  autoTimer = setInterval(() => {
+    if (!paused && current < chambers.length - 1) {
+      showChamber(current + 1);
+    }
+  }, AUTO_DELAY);
+}
+
+function stopAuto() {
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+  }
+}
+
+function restartAuto() {
+  if (!paused) startAuto();
+}
+
+function togglePause() {
+  paused = !paused;
+  pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
+
+  if (paused) {
+    stopAuto();
+  } else {
+    startAuto();
+  }
+}
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.textContent = '♫ Music On';
+      musicEnabled = true;
+    }).catch(() => {
+      musicButton.textContent = '♫ Music Off';
+    });
+  } else {
+    music.pause();
+    musicEnabled = false;
+    musicButton.textContent = '♫ Music Off';
+  }
+}
+
+function replayInvitation() {
+  stopAuto();
+  paused = false;
+  pauseBtn.textContent = 'PAUSE';
+  current = 0;
+  showChamber(0);
+
+  palace.classList.remove('visible');
+  intro.classList.remove('hidden','opening');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildDots();
+showChamber(0);
 </script>
 
 </body>
