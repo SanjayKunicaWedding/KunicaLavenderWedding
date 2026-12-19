@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -325,6 +326,8 @@ button {
   font-size: 10px;
   letter-spacing: 2px;
   transition: .3s;
+  background: transparent;
+  cursor: pointer;
 }
 
 .map-link:hover {
@@ -340,6 +343,81 @@ button {
   margin: 18px auto;
   border: 1px solid rgba(255,255,255,.55);
   box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* COMPACT FULL-PAGE ALIGNMENT: CHAMBERS 7, 8 AND 9 */
+
+.chamber.compact {
+  width: min(100%, 720px);
+  height: 100%;
+  max-height: 100%;
+  padding: 18px 22px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(231,218,244,.45) transparent;
+}
+
+.chamber.compact.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.chamber.compact .chamber-number {
+  margin-bottom: 8px;
+}
+
+.chamber.compact h2 {
+  font-size: clamp(19px, 4.5vw, 27px);
+  margin-bottom: 7px;
+}
+
+.chamber.compact .script {
+  font-size: clamp(30px, 6vw, 43px);
+  line-height: 1.15;
+  margin: 3px 0 8px;
+}
+
+.chamber.compact .photo {
+  width: min(100%, 340px);
+  height: auto;
+  max-height: 19vh;
+  margin: 8px auto;
+}
+
+.chamber.compact .event-date {
+  font-size: 15px;
+  margin: 5px 0;
+}
+
+.chamber.compact .event-time {
+  font-size: 17px;
+  margin: 4px 0 8px;
+}
+
+.chamber.compact .event-address {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin: 5px auto;
+}
+
+.chamber.compact .silverline {
+  margin: 9px auto;
+}
+
+.chamber.compact .map-link {
+  margin-top: 8px;
+  padding: 9px 20px;
+}
+
+.chamber.compact p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.chamber.compact .small-text {
+  font-size: 12px !important;
 }
 
 #topControls {
@@ -447,6 +525,29 @@ button {
   .chamber p {
     line-height: 1.65;
   }
+
+  .chamber.compact {
+    padding: 10px 17px;
+  }
+
+  .chamber.compact .photo {
+    max-height: 14vh;
+    margin: 5px auto;
+  }
+
+  .chamber.compact .script {
+    font-size: 30px;
+    margin: 2px 0 5px;
+  }
+
+  .chamber.compact .silverline {
+    margin: 6px auto;
+  }
+
+  .chamber.compact .map-link {
+    margin-top: 5px;
+    padding: 7px 18px;
+  }
 }
 
 @media(max-width:420px) {
@@ -465,6 +566,19 @@ button {
 
   .chamber {
     padding: 23px 16px;
+  }
+
+  .chamber.compact {
+    padding: 13px 14px;
+  }
+
+  .chamber.compact h2 {
+    font-size: 19px;
+    letter-spacing: 1px;
+  }
+
+  .chamber.compact .photo {
+    max-width: 270px;
   }
 }
 </style>
@@ -506,7 +620,8 @@ button {
     </button>
   </div>
 
-  <audio id="weddingMusic" loop preload="auto">
+  <!-- WEDDING MUSIC -->
+  <audio id="weddingMusic" loop preload="auto" playsinline>
     <source src="wedding-instrumental.mp3" type="audio/mpeg">
   </audio>
 
@@ -578,13 +693,13 @@ button {
 
       <div class="silverline"></div>
 
-      <p>Ms. Kunica B Vidhani</p>
+      <p>Dr. Kunica Vidhani</p>
 
       <div class="silverline"></div>
 
       <p>
         Mr. Aditya B Vidhani<br>
-        &amp; Family
+        &amp; Vidhani Family
       </p>
     </section>
 
@@ -699,7 +814,7 @@ button {
 
     <!-- CHAMBER 7 -->
 
-    <section class="chamber">
+    <section class="chamber compact">
       <div class="chamber-number">CHAMBER 07</div>
       <h2>ENGAGEMENT CEREMONY</h2>
 
@@ -733,7 +848,7 @@ button {
 
     <!-- CHAMBER 8 -->
 
-    <section class="chamber">
+    <section class="chamber compact">
       <div class="chamber-number">CHAMBER 08</div>
       <h2>THE WEDDING CEREMONY</h2>
 
@@ -773,7 +888,7 @@ button {
 
     <!-- CHAMBER 9 -->
 
-    <section class="chamber">
+    <section class="chamber compact">
       <div class="chamber-number">CHAMBER 09</div>
       <h2>WITH LOVE & GRATITUDE</h2>
 
