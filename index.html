@@ -1,470 +1,480 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#21152f">
-<title>Sanjay & Dr. Kunica | A Lavender Dream</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21172b">
+
+<title>Sanjay & Dr. Kunica | Lavender Dream Wedding</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --night:#21152f;
-  --deep:#302044;
-  --purple:#76618f;
-  --lavender:#c9b8df;
-  --silver:#e8e2ef;
-  --pearl:#fffaff;
+  --lavender: #d9c8eb;
+  --silver: #e9e4ef;
+  --white: #fffaff;
+  --deep: #21172b;
+  --soft: #a98fc4;
 }
 
-* { box-sizing:border-box; }
-
-html,body {
-  margin:0;
-  min-height:100%;
-  background:var(--night);
-  color:var(--pearl);
-  font-family:'Poppins',sans-serif;
-  overflow-x:hidden;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-button { font:inherit; }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+}
 
-/* INTRO */
+body {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at top, #574568 0%, #30213d 45%, #160f20 100%);
+}
+
+button {
+  font-family: inherit;
+}
 
 #intro {
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at center,rgba(206,183,229,.22),transparent 48%),
-    linear-gradient(145deg,#20152c,#49345d 55%,#21152f);
-  transition:opacity 1.5s ease,visibility 1.5s ease;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #1b1224;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
 }
 
 #intro.hidden {
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-}
-
-.intro-glow {
-  position:absolute;
-  inset:0;
-  background:radial-gradient(circle,rgba(255,255,255,.13),transparent 55%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .door-frame {
-  position:absolute;
-  width:min(92vw,560px);
-  height:min(78vh,700px);
-  overflow:hidden;
-  border:2px solid rgba(235,225,245,.8);
-  border-radius:220px 220px 8px 8px;
-  background:url('palace-doors.jpg.JPG') center center / cover no-repeat;
-  box-shadow:0 0 35px rgba(222,203,241,.35);
+  position: absolute;
+  width: min(92vw, 560px);
+  height: min(78vh, 700px);
+  overflow: hidden;
+  border: 2px solid rgba(235,225,245,.8);
+  border-radius: 220px 220px 8px 8px;
+  background: url('palace-doors.jpg.JPG') center center / cover no-repeat;
+  box-shadow: 0 0 45px rgba(222,203,241,.35);
 }
 
-.door-frame:before {
-  content:"";
-  position:absolute;
-  inset:13px;
-  border:1px solid rgba(255,255,255,.65);
-  border-radius:205px 205px 5px 5px;
-  z-index:5;
-  pointer-events:none;
+.door-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20,10,30,.05),
+    rgba(20,10,30,.35)
+  );
+  pointer-events: none;
 }
 
 .door-center {
-  position:absolute;
-  inset:0;
-  display:flex;
-  perspective:1400px;
-  z-index:2;
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  z-index: 2;
 }
 
 .door {
-  position:relative;
-  width:50%;
-  height:100%;
-  background:transparent;
-  transition:transform 2.8s cubic-bezier(.72,0,.2,1);
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  background: transparent;
+  transition: transform 2.2s cubic-bezier(.7,0,.2,1);
+  transform-style: preserve-3d;
+  pointer-events: none;
 }
 
 .door.left {
-  transform-origin:left center;
+  left: 0;
+  transform-origin: left center;
 }
 
 .door.right {
-  transform-origin:right center;
+  right: 0;
+  transform-origin: right center;
 }
 
 #intro.opening .door.left {
-  transform:rotateY(-112deg);
+  transform: rotateY(-112deg);
 }
 
 #intro.opening .door.right {
-  transform:rotateY(112deg);
+  transform: rotateY(112deg);
 }
 
-.intro-copy {
-  position:absolute;
-  z-index:8;
-  text-align:center;
-  width:92%;
-  padding:20px;
-  text-shadow:0 2px 15px #1b1025;
-  transition:opacity .8s ease;
+.intro-content {
+  position: absolute;
+  z-index: 5;
+  bottom: 9%;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  text-shadow: 0 2px 15px #170d20;
 }
 
-#intro.opening .intro-copy {
-  opacity:0;
+.intro-content .eyebrow {
+  font-family: Cinzel, serif;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #eee4f7;
+  margin-bottom: 12px;
 }
 
-.intro-copy .small {
-  font-family:'Cinzel',serif;
-  letter-spacing:5px;
-  font-size:11px;
-  color:#e8dff0;
-}
-
-.intro-copy h1 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:clamp(34px,8vw,55px);
-  line-height:1.2;
-  margin:16px 0 8px;
-  color:#fffaff;
-}
-
-.intro-copy .subtitle {
-  font-family:'Cinzel',serif;
-  letter-spacing:3px;
-  color:#e5d6f1;
-  font-size:12px;
+.intro-content h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 9vw, 70px);
+  font-weight: 400;
+  color: #fffaff;
+  margin-bottom: 18px;
 }
 
 .enter-btn {
-  margin-top:34px;
-  padding:13px 30px;
-  border:1px solid #e8dff0;
-  color:#fffaff;
-  background:rgba(255,255,255,.12);
-  border-radius:30px;
-  letter-spacing:3px;
-  font-family:'Cinzel',serif;
-  font-size:11px;
-  cursor:pointer;
-  box-shadow:0 0 20px rgba(255,255,255,.12);
+  padding: 13px 30px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 30px;
+  background: rgba(39,25,52,.7);
+  color: white;
+  font-family: Cinzel, serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.enter-btn:hover {
+  background: rgba(222,205,240,.25);
+  transform: scale(1.04);
+}
+
+#main {
+  position: fixed;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+
+#main.visible {
+  display: block;
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(213,190,236,.20), transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(174,145,201,.13), transparent 45%);
 }
 
 .sparkle {
-  position:absolute;
-  color:#f7efff;
-  opacity:.7;
-  animation:twinkle 3s infinite ease-in-out;
-  pointer-events:none;
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px rgba(255,255,255,.6);
+  animation: twinkle 3s infinite ease-in-out;
+  pointer-events: none;
 }
 
 @keyframes twinkle {
-  0%,100% { opacity:.2; transform:scale(.8); }
-  50% { opacity:1; transform:scale(1.25); }
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.5); }
 }
 
-/* MAIN INVITATION */
-
-#palace {
-  min-height:100vh;
-  display:none;
-  padding:22px 16px 35px;
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 15%,rgba(192,164,222,.22),transparent 45%),
-    linear-gradient(145deg,#1d1428,#352447 55%,#21152f);
-}
-
-#palace.visible {
-  display:block;
-}
-
-#palace:before,#palace:after {
-  content:"✧";
-  position:fixed;
-  color:rgba(238,223,250,.15);
-  font-size:180px;
-  pointer-events:none;
-}
-
-#palace:before { top:8%;left:-45px; }
-#palace:after { bottom:5%;right:-45px; }
-
-.topbar {
-  max-width:650px;
-  margin:0 auto 14px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:#e7d9f2;
-  font-family:'Cinzel',serif;
-  font-size:10px;
-  letter-spacing:2px;
-}
-
-#counter { color:#d6c5e6; }
-
-.music-btn {
-  border:1px solid rgba(235,222,246,.55);
-  background:rgba(255,255,255,.07);
-  color:#fffaff;
-  border-radius:22px;
-  padding:8px 13px;
-  font-size:11px;
-  cursor:pointer;
-}
-
-.book {
-  width:min(100%,650px);
-  min-height:calc(100vh - 110px);
-  margin:auto;
-  position:relative;
-  border:1px solid rgba(229,215,243,.45);
-  border-radius:230px 230px 12px 12px;
-  padding:clamp(30px,7vw,58px) clamp(18px,6vw,45px) 35px;
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(220,199,240,.16),transparent 55%),
-    linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
-  box-shadow:0 0 40px rgba(10,5,20,.22),inset 0 0 35px rgba(255,255,255,.035);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.book:before {
-  content:"";
-  position:absolute;
-  inset:12px;
-  border:1px solid rgba(230,216,244,.25);
-  border-radius:218px 218px 8px 8px;
-  pointer-events:none;
+#chamberContainer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 18px 100px;
 }
 
 .chamber {
-  width:100%;
-  text-align:center;
-  display:none;
-  position:relative;
-  z-index:1;
-  animation:appear 1s ease both;
+  display: none;
+  width: min(100%, 720px);
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: center;
+  padding: 30px 22px;
+  border: 1px solid rgba(231,218,244,.55);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.10),
+    rgba(255,255,255,.035)
+  );
+  box-shadow: 0 15px 55px rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
+  animation: appear 1s ease;
 }
 
-.chamber.active { display:block; }
+.chamber.active {
+  display: block;
+}
 
 @keyframes appear {
-  from { opacity:0;transform:translateY(13px); }
-  to { opacity:1;transform:translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.ornament {
-  color:#e8d9f4;
-  font-size:25px;
-  margin:0 0 14px;
-  letter-spacing:8px;
+.chamber-number {
+  font-family: Cinzel, serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #d8c6e9;
+  margin-bottom: 15px;
 }
 
-.eyebrow {
-  font-family:'Cinzel',serif;
-  color:#d8c5e9;
-  letter-spacing:3px;
-  font-size:10px;
-  margin-bottom:16px;
-  text-transform:uppercase;
-}
-
-h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(30px,7vw,43px);
-  font-weight:400;
-  color:#fffaff;
-  margin:8px 0 18px;
-  line-height:1.2;
-}
-
-h3 {
-  font-family:'Cinzel',serif;
-  font-weight:400;
-  font-size:13px;
-  letter-spacing:2px;
-  color:#e5d8ef;
-  margin:10px 0;
-}
-
-p {
-  color:#f0e9f5;
-  font-size:14px;
-  line-height:1.9;
-  margin:10px 0;
+.chamber h2 {
+  font-family: Cinzel, serif;
+  font-weight: 400;
+  font-size: clamp(21px, 5vw, 31px);
+  letter-spacing: 2px;
+  line-height: 1.5;
+  color: #fffaff;
+  margin-bottom: 18px;
 }
 
 .script {
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  font-size:18px;
-  color:#e9dff2;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(37px, 8vw, 57px);
+  line-height: 1.3;
+  color: #e8d9f5;
+  margin: 8px 0 18px;
 }
 
-.panel {
-  margin:20px auto;
-  padding:22px 15px;
-  max-width:470px;
-  border-top:1px solid rgba(228,213,241,.45);
-  border-bottom:1px solid rgba(228,213,241,.45);
-  background:rgba(255,255,255,.035);
+.chamber p {
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.9;
+  color: #f4edf9;
 }
 
-.panel p {
-  font-family:'Playfair Display',serif;
-  font-size:17px;
-  line-height:1.8;
+.small-text {
+  font-size: 14px !important;
+  letter-spacing: 1px;
+  color: #e3d6ef !important;
 }
 
 .silverline {
-  width:65px;
-  height:1px;
-  margin:16px auto;
-  background:linear-gradient(90deg,transparent,#e8dff0,transparent);
-}
-
-.photo {
-  display:block;
-  width:min(100%,340px);
-  max-height:260px;
-  object-fit:cover;
-  border-radius:8px;
-  margin:20px auto;
-  border:1px solid rgba(235,222,246,.6);
-  box-shadow:0 8px 28px rgba(0,0,0,.25);
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e7d9f1, transparent);
+  margin: 20px auto;
 }
 
 .event-date {
-  font-family:'Cinzel',serif;
-  color:#f0e5f8;
-  font-size:16px;
-  letter-spacing:2px;
-  margin:12px 0;
+  font-family: Cinzel, serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: #e7d9f1;
+  margin: 12px 0;
 }
 
 .event-time {
-  color:#d9c8e9;
-  font-size:14px;
-  letter-spacing:1px;
+  font-size: 19px;
+  color: #fff;
+  margin: 10px 0 18px;
 }
 
-.address {
-  font-size:13px;
-  color:#e5d9ed;
-  line-height:1.8;
-  margin:16px auto;
-  max-width:400px;
+.event-address {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #e6d9ef !important;
+  margin: 12px auto;
+  max-width: 480px;
 }
 
 .map-link {
-  display:inline-block;
-  margin-top:12px;
-  padding:10px 20px;
-  color:#fffaff;
-  text-decoration:none;
-  border:1px solid rgba(231,216,244,.65);
-  border-radius:25px;
-  font-family:'Cinzel',serif;
-  letter-spacing:1px;
-  font-size:10px;
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 22px;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(236,224,247,.7);
+  border-radius: 30px;
+  font-family: Cinzel, serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
 }
 
-.nav {
-  max-width:650px;
-  margin:18px auto 0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
+.map-link:hover {
+  background: rgba(255,255,255,.15);
 }
 
-.nav button {
-  color:#fffaff;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(230,216,243,.45);
-  border-radius:25px;
-  padding:10px 17px;
-  cursor:pointer;
-  font-size:11px;
+.photo {
+  display: block;
+  width: min(100%, 430px);
+  max-height: 38vh;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 18px auto;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
 }
 
-.nav button:disabled {
-  opacity:.3;
-  cursor:default;
+#topControls {
+  position: absolute;
+  z-index: 10;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
 }
 
-.dots {
-  display:flex;
-  justify-content:center;
-  gap:7px;
-  margin:17px auto 0;
-  flex-wrap:wrap;
-  max-width:500px;
+.control-btn {
+  color: #fff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 25px;
+  padding: 9px 13px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#bottomControls {
+  position: absolute;
+  z-index: 10;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
 }
 
 .dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  border:1px solid #d9c8e9;
-  background:transparent;
-  padding:0;
-  cursor:pointer;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  cursor: pointer;
+  transition: .3s;
 }
 
-.dot.active { background:#eadff4; }
-
-.footer-note {
-  color:#d9cbe6;
-  font-family:'Cinzel',serif;
-  letter-spacing:2px;
-  font-size:9px;
-  margin-top:24px;
+.dot.active {
+  width: 22px;
+  border-radius: 10px;
+  background: #e6d4f5;
 }
 
-@media(max-width:480px) {
-  #palace { padding:14px 10px 25px; }
-  .book { min-height:calc(100vh - 105px);padding:35px 18px 30px; }
-  .topbar { font-size:9px; }
-  p { font-size:13px; }
-  .panel p { font-size:16px; }
-  .nav { gap:7px; }
-  .nav button { padding:9px 13px; }
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-btn {
+  min-width: 100px;
+  padding: 10px 18px;
+  color: white;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 25px;
+  background: rgba(255,255,255,.08);
+  font-family: Cinzel, serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.nav-btn:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+#progressText {
+  font-family: Cinzel, serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #d9c9e8;
+}
+
+@media(max-height:700px) {
+  #chamberContainer {
+    padding-top: 55px;
+    padding-bottom: 95px;
+  }
+
+  .chamber {
+    padding: 20px 17px;
+  }
+
+  .photo {
+    max-height: 28vh;
+  }
+
+  .chamber p {
+    line-height: 1.65;
+  }
+}
+
+@media(max-width:420px) {
+  .door-frame {
+    height: 72vh;
+  }
+
+  .intro-content {
+    bottom: 7%;
+  }
+
+  .control-btn {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .chamber {
+    padding: 23px 16px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ROYAL PALACE ENTRANCE -->
+<!-- PALACE ENTRANCE -->
 
-<div id="intro">
-  <div class="intro-glow"></div>
-
-  <span class="sparkle" style="top:12%;left:12%">✧</span>
-  <span class="sparkle" style="top:20%;right:14%;animation-delay:1s">✦</span>
-  <span class="sparkle" style="bottom:17%;left:18%;animation-delay:1.5s">✧</span>
-  <span class="sparkle" style="bottom:12%;right:12%;animation-delay:.5s">✦</span>
-
+<section id="intro">
   <div class="door-frame">
     <div class="door-center">
       <div class="door left"></div>
@@ -472,302 +482,476 @@ p {
     </div>
   </div>
 
-  <div class="intro-copy">
-    <div class="small">A ROYAL INVITATION</div>
-    <h1>Sanjay<br>&amp; Dr. Kunica</h1>
-    <div class="subtitle">A LAVENDER DREAM WEDDING</div>
-    <button class="enter-btn" onclick="enterPalace()">ENTER THE PALACE</button>
-    <p style="font-size:11px;margin-top:15px;color:#e4d9ed">
-      A beautiful celebration awaits
-    </p>
+  <div class="intro-content">
+    <div class="eyebrow">A CELEBRATION OF LOVE</div>
+    <h1>Sanjay & Dr. Kunica</h1>
+    <button class="enter-btn" onclick="enterPalace()">
+      ENTER THE PALACE
+    </button>
   </div>
-</div>
+</section>
 
-<!-- INVITATION CONTENT -->
+<!-- MAIN INVITATION -->
 
-<main id="palace">
+<main id="main">
 
-  <div class="topbar">
-    <span>SANJAY &amp; DR. KUNICA</span>
-    <span id="counter">01 / 09</span>
-    <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ Music On</button>
+  <div class="ambient"></div>
+
+  <div id="topControls">
+    <button class="control-btn" id="musicBtn" onclick="toggleMusic()">
+      ♫ Music: OFF
+    </button>
+    <button class="control-btn" id="pauseBtn" onclick="togglePause()">
+      Pause
+    </button>
   </div>
 
   <audio id="weddingMusic" loop preload="auto">
     <source src="wedding-instrumental.mp3" type="audio/mpeg">
   </audio>
 
-  <div class="book">
+  <div id="chamberContainer">
 
-    <!-- CHAMBER 1: SHIV & PARVATI -->
+    <!-- CHAMBER 1 -->
 
     <section class="chamber active">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">DIVINE BLESSINGS</div>
-      <h2>Shiv &amp; Parvati</h2>
-      <p class="script">With the blessings of the divine,</p>
-      <img class="photo" src="shiv-parvati-panigrahan.jpg" alt="Shiv and Parvati" onerror="this.style.display='none'">
-      <p>May their eternal love bless this new beginning<br>with happiness, harmony and togetherness.</p>
-      <div class="ornament">❀</div>
+      <div class="chamber-number">CHAMBER 01</div>
+      <h2>DIVINE BLESSINGS</h2>
+
+      <div class="script">With the blessings of</div>
+
+      <img
+        src="shiv-parvati-panigrahan.jpg"
+        class="photo"
+        alt="Lord Shiva and Goddess Parvati"
+      >
+
+      <p>
+        May the divine blessings of<br>
+        Lord Shiva and Goddess Parvati<br>
+        illuminate our journey together.
+      </p>
+
+      <div class="silverline"></div>
+
+      <p class="small-text">
+        TWO HEARTS · ONE BEAUTIFUL JOURNEY
+      </p>
     </section>
 
-    <!-- CHAMBER 2: WELCOME -->
+    <!-- CHAMBER 2 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">WITH JOY IN OUR HEARTS</div>
-      <h2>You Are Invited</h2>
-      <p class="script">Together with our families,</p>
-      <div class="panel">
-        <h3>SANJAY</h3>
-        <p class="script">&amp;</p>
-        <h3>DR. KUNICA</h3>
-      </div>
-      <p>Request the pleasure of your gracious presence<br>and blessings as we celebrate the beginning<br>of our forever.</p>
-      <div class="ornament">✧</div>
+      <div class="chamber-number">CHAMBER 02</div>
+      <h2>A HEARTFELT WELCOME</h2>
+
+      <div class="script">Together with our families</div>
+
+      <p>
+        We joyfully invite you to be a part of<br>
+        the most beautiful chapter of our lives.
+      </p>
+
+      <div class="silverline"></div>
+
+      <div class="script">Sanjay & Dr. Kunica</div>
+
+      <p>
+        As we begin our forever,<br>
+        your presence and blessings<br>
+        would mean the world to us.
+      </p>
     </section>
 
-    <!-- CHAMBER 3: FAMILY -->
+    <!-- CHAMBER 3 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">WITH THE BLESSINGS OF</div>
-      <h2>Our Families</h2>
-      <div class="panel">
-        <p>
-          Mr. Bharat Vidhani<br>
-          Mrs. Anita Bharat Vidhani
-        </p>
+      <div class="chamber-number">CHAMBER 03</div>
+      <h2>OUR BELOVED FAMILY</h2>
 
-        <div class="silverline"></div>
+      <div class="script">With love and blessings</div>
 
-        <p>Ms. Kunica B Vidhani</p>
+      <p>
+        Mr. Bharat Vidhani<br>
+        Mrs. Anita Bharat Vidhani
+      </p>
 
-        <div class="silverline"></div>
+      <div class="silverline"></div>
 
-        <p>
-          Mr. Aditya B Vidhani<br>
-          &amp; Vidhani Family
-        </p>
-      </div>
-      <p class="script">Two families, one beautiful celebration.</p>
-      <div class="ornament">❀</div>
+      <p>Ms. Kunica B Vidhani</p>
+
+      <div class="silverline"></div>
+
+      <p>
+        Mr. Aditya B Vidhani<br>
+        &amp; Family
+      </p>
     </section>
 
-    <!-- CHAMBER 4: DINNER CELEBRATION -->
+    <!-- CHAMBER 4 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">LET THE CELEBRATIONS BEGIN</div>
-      <h2>Dinner Celebration</h2>
+      <div class="chamber-number">CHAMBER 04</div>
+      <h2>DINNER CELEBRATION</h2>
+
+      <div class="script">An evening of togetherness</div>
+
+      <div class="silverline"></div>
+
       <div class="event-date">15 JANUARY 2027</div>
-      <div class="event-time">8:00 PM ONWARDS</div>
-      <div class="panel">
-        <h3>VENUE</h3>
-        <p>Income Tax Society Community Hall</p>
-        <p class="address">Rajkot, Gujarat</p>
-        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Income%20Tax%20Society%20Community%20Hall%2C%20Rajkot">VIEW LOCATION</a>
-      </div>
-      <p class="script">An evening of warmth, laughter and togetherness.</p>
+
+      <div class="event-time">8:00 PM onwards</div>
+
+      <p class="event-address">
+        Income Tax Society Community Hall<br>
+        Rajkot, Gujarat
+      </p>
+
+      <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=Income%20Tax%20Society%20Community%20Hall%2C%20Rajkot"
+        target="_blank"
+        rel="noopener"
+      >
+        VIEW LOCATION
+      </a>
+
+      <div class="silverline"></div>
+
+      <p class="small-text">
+        GOOD FOOD · GREAT COMPANY · BEAUTIFUL MEMORIES
+      </p>
     </section>
 
-    <!-- CHAMBER 5: HALDI -->
+    <!-- CHAMBER 5 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">A TOUCH OF YELLOW, A LOT OF LOVE</div>
-      <h2>Haldi Ceremony</h2>
+      <div class="chamber-number">CHAMBER 05</div>
+      <h2>HALDI CEREMONY</h2>
+
+      <div class="script">A splash of sunshine</div>
+
+      <div class="silverline"></div>
+
       <div class="event-date">17 JANUARY 2027</div>
-      <div class="event-time">12:30 PM ONWARDS</div>
-      <div class="panel">
-        <h3>VENUE</h3>
-        <p>Hotel Prasava</p>
-        <p class="address">Vadodara, Gujarat</p>
-        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Prasava%2C%20Vadodara">VIEW LOCATION</a>
-      </div>
-      <p class="script">A little haldi, a little sparkle, endless memories.</p>
+
+      <div class="event-time">12:30 PM onwards</div>
+
+      <p class="event-address">
+        Hotel Prasava<br>
+        Vadodara, Gujarat
+      </p>
+
+      <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=Hotel%20Prasava%2C%20Vadodara"
+        target="_blank"
+        rel="noopener"
+      >
+        VIEW LOCATION
+      </a>
+
+      <div class="silverline"></div>
+
+      <p class="small-text">
+        LOVE · LAUGHTER · HALDI
+      </p>
     </section>
 
-    <!-- CHAMBER 6: SANGEET -->
+    <!-- CHAMBER 6 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">MUSIC • DANCE • CELEBRATION</div>
-      <h2>Sangeet Night</h2>
-      <img class="photo" src="sangeet.jpg.JPG" alt="Sangeet celebration" onerror="this.style.display='none'">
+      <div class="chamber-number">CHAMBER 06</div>
+      <h2>SANGEET NIGHT</h2>
+
+      <div class="script">Let the celebrations begin</div>
+
+      <img
+        src="sangeet.jpg.JPG"
+        class="photo"
+        alt="Sangeet celebration"
+      >
+
       <div class="event-date">17 JANUARY 2027</div>
-      <div class="event-time">7:00 PM ONWARDS</div>
-      <div class="panel">
-        <h3>VENUE</h3>
-        <p>Hotel Prasava</p>
-        <p class="address">Vadodara, Gujarat</p>
-        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Prasava%2C%20Vadodara">VIEW LOCATION</a>
-      </div>
-      <p class="script">Let's dance our way into forever!</p>
+
+      <div class="event-time">7:00 PM onwards</div>
+
+      <p class="event-address">
+        Hotel Prasava<br>
+        Vadodara, Gujarat
+      </p>
+
+      <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=Hotel%20Prasava%2C%20Vadodara"
+        target="_blank"
+        rel="noopener"
+      >
+        VIEW LOCATION
+      </a>
+
+      <div class="silverline"></div>
+
+      <p class="small-text">
+        MUSIC · DANCE · CELEBRATION
+      </p>
     </section>
 
-    <!-- CHAMBER 7: ENGAGEMENT -->
+    <!-- CHAMBER 7 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">A PROMISE OF FOREVER</div>
-      <h2>Engagement</h2>
-      <img class="photo" src="engagement-rings.jpg.JPG" alt="Engagement rings" onerror="this.style.display='none'">
+      <div class="chamber-number">CHAMBER 07</div>
+      <h2>ENGAGEMENT CEREMONY</h2>
+
+      <div class="script">A promise of forever</div>
+
+      <img
+        src="engagement-rings.jpg.JPG"
+        class="photo"
+        alt="Engagement rings"
+      >
+
       <div class="event-date">18 JANUARY 2027</div>
-      <div class="event-time">7:00 PM</div>
-      <div class="panel">
-        <h3>VENUE</h3>
-        <p>Baroda Banquet</p>
-        <p class="address">NH Son Avenue, Sardar Estate,<br>New VIP Road, Vadodara, Gujarat</p>
-        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">VIEW LOCATION</a>
-      </div>
-      <p class="script">Two hearts, one beautiful promise.</p>
+
+      <div class="event-time">7:00 PM onwards</div>
+
+      <p class="event-address">
+        Baroda Banquet<br>
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara
+      </p>
+
+      <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara"
+        target="_blank"
+        rel="noopener"
+      >
+        VIEW LOCATION
+      </a>
     </section>
 
-    <!-- CHAMBER 8: WEDDING -->
+    <!-- CHAMBER 8 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">THE DAY OUR FOREVER BEGINS</div>
-      <h2>Wedding Ceremony</h2>
-      <img class="photo" src="wedding-ceremony.jpg" alt="Wedding ceremony" onerror="this.style.display='none'">
+      <div class="chamber-number">CHAMBER 08</div>
+      <h2>THE WEDDING CEREMONY</h2>
+
+      <div class="script">And so, forever begins</div>
+
+      <img
+        src="wedding-ceremony.jpg"
+        class="photo"
+        alt="Wedding ceremony"
+      >
+
       <div class="event-date">18 JANUARY 2027</div>
-      <div class="event-time">10:30 PM ONWARDS</div>
-      <div class="panel">
-        <h3>VENUE</h3>
-        <p>Baroda Banquet</p>
-        <p class="address">NH Son Avenue, Sardar Estate,<br>New VIP Road, Vadodara, Gujarat</p>
-        <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">VIEW LOCATION</a>
-      </div>
-      <p class="script">Your presence will make our day even more special.</p>
+
+      <div class="event-time">10:30 PM onwards</div>
+
+      <p class="event-address">
+        Baroda Banquet<br>
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara
+      </p>
+
+      <a
+        class="map-link"
+        href="https://www.google.com/maps/search/?api=1&query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara"
+        target="_blank"
+        rel="noopener"
+      >
+        VIEW LOCATION
+      </a>
+
+      <div class="silverline"></div>
+
+      <p class="small-text">
+        TWO SOULS · ONE DESTINY
+      </p>
     </section>
 
-    <!-- CHAMBER 9: CLOSING -->
+    <!-- CHAMBER 9 -->
 
     <section class="chamber">
-      <div class="ornament">✧ ❀ ✧</div>
-      <div class="eyebrow">WITH LOVE &amp; GRATITUDE</div>
-      <h2>See You There!</h2>
-      <div class="panel">
-        <p class="script">Your blessings are the most precious gift.</p>
-        <div class="silverline"></div>
-        <h3>SANJAY</h3>
-        <p class="script">&amp;</p>
-        <h3>DR. KUNICA</h3>
-      </div>
-      <p>We cannot wait to celebrate<br>these beautiful moments with you.</p>
-      <div class="ornament">❀ ✧ ❀</div>
-      <div class="footer-note">A FOREVER KIND OF LOVE</div>
-      <button class="map-link" onclick="replayInvitation()" style="background:transparent;cursor:pointer">REPLAY INVITATION</button>
+      <div class="chamber-number">CHAMBER 09</div>
+      <h2>WITH LOVE & GRATITUDE</h2>
+
+      <div class="script">Our forever begins</div>
+
+      <p>
+        Your presence will make our celebrations<br>
+        even more special.
+      </p>
+
+      <div class="silverline"></div>
+
+      <div class="script">Sanjay & Dr. Kunica</div>
+
+      <p>
+        We look forward to celebrating<br>
+        these beautiful moments with you.
+      </p>
+
+      <div class="silverline"></div>
+
+      <p class="small-text">
+        WITH LOVE · ALWAYS
+      </p>
+
+      <button class="map-link" onclick="replayInvitation()">
+        REPLAY INVITATION
+      </button>
     </section>
 
   </div>
 
-  <div class="nav">
-    <button id="prevBtn" onclick="changeChamber(-1)" disabled>‹ PREVIOUS</button>
-    <button id="pauseBtn" onclick="togglePause()">PAUSE</button>
-    <button id="nextBtn" onclick="changeChamber(1)">NEXT ›</button>
-  </div>
+  <!-- NAVIGATION -->
 
-  <div class="dots" id="dots"></div>
+  <div id="bottomControls">
+
+    <div id="progressText">CHAMBER 01 OF 09</div>
+
+    <div id="dots"></div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" onclick="previousChamber()">
+        PREVIOUS
+      </button>
+
+      <button class="nav-btn" id="nextBtn" onclick="nextChamber()">
+        NEXT
+      </button>
+    </div>
+
+  </div>
 
 </main>
 
 <script>
-const intro = document.getElementById('intro');
-const palace = document.getElementById('palace');
-const music = document.getElementById('weddingMusic');
-const musicButton = document.getElementById('musicButton');
-
-const chambers = Array.from(document.querySelectorAll('.chamber'));
-const counter = document.getElementById('counter');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const pauseBtn = document.getElementById('pauseBtn');
-const dotsContainer = document.getElementById('dots');
-
 let current = 0;
 let paused = false;
 let autoTimer = null;
-let musicEnabled = true;
+let musicEnabled = false;
+let entered = false;
 
-const AUTO_DELAY = 12000;
+const AUTO_DELAY = 7000;
+
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const music = document.getElementById("weddingMusic");
+
+const chambers = Array.from(
+  document.querySelectorAll(".chamber")
+);
+
+const total = chambers.length;
+
+const dotsContainer = document.getElementById("dots");
+const progressText = document.getElementById("progressText");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const pauseBtn = document.getElementById("pauseBtn");
+const musicBtn = document.getElementById("musicBtn");
+
+// CREATE NAVIGATION DOTS
+
+chambers.forEach((chamber, index) => {
+  const dot = document.createElement("button");
+
+  dot.className = "dot";
+  dot.setAttribute("aria-label", "Go to chamber " + (index + 1));
+
+  dot.addEventListener("click", () => {
+    showChamber(index);
+    restartAuto();
+  });
+
+  dotsContainer.appendChild(dot);
+});
+
+// CREATE BACKGROUND SPARKLES
+
+for (let i = 0; i < 35; i++) {
+  const sparkle = document.createElement("div");
+
+  sparkle.className = "sparkle";
+  sparkle.style.left = Math.random() * 100 + "%";
+  sparkle.style.top = Math.random() * 100 + "%";
+  sparkle.style.animationDelay = Math.random() * 4 + "s";
+  sparkle.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+  main.appendChild(sparkle);
+}
+
+// ENTER PALACE
 
 function enterPalace() {
-  intro.classList.add('opening');
+  if (entered) return;
 
-  if (musicEnabled) {
-    music.play().then(() => {
-      musicButton.textContent = '♫ Music On';
-    }).catch(() => {
-      musicButton.textContent = '♫ Music Off';
-    });
-  }
+  entered = true;
+
+  intro.classList.add("opening");
 
   setTimeout(() => {
-    intro.classList.add('hidden');
-    palace.classList.add('visible');
+    intro.classList.add("hidden");
+    main.classList.add("visible");
+
     showChamber(0);
     startAuto();
-  }, 2200);
-}
 
-function buildDots() {
-  dotsContainer.innerHTML = '';
-
-  chambers.forEach((_, index) => {
-    const dot = document.createElement('button');
-    dot.className = 'dot';
-    dot.setAttribute('aria-label', 'Go to page ' + (index + 1));
-
-    dot.addEventListener('click', () => {
-      showChamber(index);
-      restartAuto();
+    // Music starts only after the visitor taps Enter.
+    music.play().then(() => {
+      musicEnabled = true;
+      updateMusicButton();
+    }).catch(() => {
+      musicEnabled = false;
+      updateMusicButton();
     });
 
-    dotsContainer.appendChild(dot);
-  });
+  }, 1700);
 }
 
+// SHOW CHAMBER
+
 function showChamber(index) {
-  current = Math.max(0, Math.min(index, chambers.length - 1));
+  if (index < 0 || index >= total) return;
+
+  current = index;
 
   chambers.forEach((chamber, i) => {
-    chamber.classList.toggle('active', i === current);
+    chamber.classList.toggle("active", i === current);
   });
 
-  Array.from(dotsContainer.children).forEach((dot, i) => {
-    dot.classList.toggle('active', i === current);
+  document.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === current);
   });
 
-  counter.textContent =
-    String(current + 1).padStart(2, '0') + ' / ' +
-    String(chambers.length).padStart(2, '0');
+  progressText.textContent =
+    "CHAMBER " +
+    String(current + 1).padStart(2, "0") +
+    " OF " +
+    String(total).padStart(2, "0");
 
   prevBtn.disabled = current === 0;
-  nextBtn.disabled = current === chambers.length - 1;
 
-  if (current === chambers.length - 1) {
+  nextBtn.textContent =
+    current === total - 1 ? "REPLAY" : "NEXT";
+
+  if (current === total - 1) {
     stopAuto();
   }
 }
 
-function changeChamber(direction) {
-  const next = current + direction;
-
-  if (next < 0 || next >= chambers.length) return;
-
-  showChamber(next);
-  restartAuto();
-}
+// AUTOMATIC TRANSITIONS
 
 function startAuto() {
   stopAuto();
 
-  if (paused || current === chambers.length - 1) return;
+  if (paused || current === total - 1) return;
 
   autoTimer = setInterval(() => {
-    if (!paused && current < chambers.length - 1) {
+    if (!paused && current < total - 1) {
       showChamber(current + 1);
     }
   }, AUTO_DELAY);
@@ -781,52 +965,81 @@ function stopAuto() {
 }
 
 function restartAuto() {
-  if (!paused) startAuto();
-}
-
-function togglePause() {
-  paused = !paused;
-  pauseBtn.textContent = paused ? 'RESUME' : 'PAUSE';
-
-  if (paused) {
-    stopAuto();
-  } else {
+  if (!paused) {
     startAuto();
   }
 }
 
-function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      musicButton.textContent = '♫ Music On';
-      musicEnabled = true;
-    }).catch(() => {
-      musicButton.textContent = '♫ Music Off';
-    });
-  } else {
-    music.pause();
-    musicEnabled = false;
-    musicButton.textContent = '♫ Music Off';
+// NEXT AND PREVIOUS
+
+function nextChamber() {
+  if (current === total - 1) {
+    replayInvitation();
+    return;
+  }
+
+  showChamber(current + 1);
+  restartAuto();
+}
+
+function previousChamber() {
+  if (current > 0) {
+    showChamber(current - 1);
+    restartAuto();
   }
 }
 
-function replayInvitation() {
-  stopAuto();
+// PAUSE / RESUME
 
-  paused = false;
-  pauseBtn.textContent = 'PAUSE';
+function togglePause() {
+  paused = !paused;
 
-  current = 0;
-  showChamber(0);
-
-  palace.classList.remove('visible');
-  intro.classList.remove('hidden','opening');
-
-  window.scrollTo({top:0,behavior:'smooth'});
+  if (paused) {
+    stopAuto();
+    pauseBtn.textContent = "Resume";
+  } else {
+    pauseBtn.textContent = "Pause";
+    startAuto();
+  }
 }
 
-buildDots();
-showChamber(0);
+// MUSIC CONTROL
+
+function updateMusicButton() {
+  musicBtn.textContent = musicEnabled
+    ? "♫ Music: ON"
+    : "♫ Music: OFF";
+}
+
+function toggleMusic() {
+  if (musicEnabled) {
+    music.pause();
+    musicEnabled = false;
+    updateMusicButton();
+  } else {
+    music.play().then(() => {
+      musicEnabled = true;
+      updateMusicButton();
+    }).catch(() => {
+      musicEnabled = false;
+      updateMusicButton();
+    });
+  }
+}
+
+// REPLAY
+
+function replayInvitation() {
+  paused = false;
+  pauseBtn.textContent = "Pause";
+
+  showChamber(0);
+  startAuto();
+
+  if (musicEnabled) {
+    music.play().catch(() => {});
+  }
+}
 </script>
 
 </body>
