@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21172d">
+<title>Sanjay & Dr. Kunica | Lavender Dream</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lavender:#d9c3f2;
+  --lilac:#b99bdc;
+  --silver:#e8e3ef;
+  --pearl:#fffaff;
+  --deep:#21172d;
+  --soft:#392b49;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--deep)}
+body{
+  color:var(--pearl);
+  font-family:'Playfair Display',serif;
+}
+button{font-family:'Cinzel',serif;cursor:pointer}
+a{color:inherit}
+
+/* DREAMY BACKGROUND */
+body:before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse at 15% 15%,#a987c844,transparent 38%),
+    radial-gradient(ellipse at 85% 80%,#d6c0ee33,transparent 38%),
+    linear-gradient(145deg,#21172d,#30223e 55%,#191323);
+}
+
+/* FLOATING FLOWERS */
+.flower{
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  opacity:.22;
+  color:#eadcf8;
+  animation:floatFlower 12s ease-in-out infinite;
+}
+.flower.one{top:12%;left:5%;font-size:27px}
+.flower.two{top:72%;right:7%;font-size:35px;animation-delay:3s}
+.flower.three{top:42%;right:4%;font-size:20px;animation-delay:5s}
+.flower.four{bottom:10%;left:8%;font-size:25px;animation-delay:2s}
+@keyframes floatFlower{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-20px) rotate(15deg)}
+}
+
+/* ENTRANCE */
+#intro{
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,#806a9a 0%,#40304f 45%,#1b1425 100%);
+}
+#intro:before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid #e7d8f4aa;
+  outline:1px solid #e7d8f433;
+  outline-offset:8px;
+  pointer-events:none;
+}
+#intro:after{
+  content:"✦  ❀  ✦";
+  position:absolute;
+  top:8%;
+  width:100%;
+  text-align:center;
+  color:#e8d8f7;
+  letter-spacing:18px;
+  font-size:19px;
+  opacity:.7;
+}
+.palace-doors{
+  position:absolute;
+  inset:0;
+  display:flex;
+  perspective:1800px;
+  z-index:1;
+}
+.door{
+  width:50%;
+  height:100%;
+  background:
+    linear-gradient(135deg,#66517b,#382a4a 45%,#251a33);
+  border:3px solid #d4c0e8;
+  box-shadow:inset 0 0 45px #120c1c;
+  transition:transform 3s cubic-bezier(.7,0,.2,1);
+  position:relative;
+}
+.door:before{
+  content:"";
+  position:absolute;
+  inset:8%;
+  border:1px solid #d8c5eb88;
+  border-radius:48% 48% 4px 4px;
+  box-shadow:inset 0 0 30px #c6a9e622;
+}
+.door:after{
+  content:"✦";
+  position:absolute;
+  top:43%;
+  color:#e8d9f7;
+  font-size:35px;
+  text-shadow:0 0 20px #fff;
+}
+.door:first-child{
+  transform-origin:left;
+  background-image:linear-gradient(90deg,#514064,#79648e,#443450);
+}
+.door:last-child{
+  transform-origin:right;
+  background-image:linear-gradient(90deg,#443450,#79648e,#514064);
+}
+#intro.open .door:first-child{transform:rotateY(-110deg)}
+#intro.open .door:last-child{transform:rotateY(110deg)}
+
+.intro-content{
+  position:absolute;
+  z-index:3;
+  text-align:center;
+  padding:20px;
+  text-shadow:0 3px 20px #100918;
+}
+.intro-content h1{
+  font:clamp(52px,12vw,90px) 'Pinyon Script',cursive;
+  color:var(--lavender);
+  margin:18px 0;
+}
+.eyebrow{
+  font:10px 'Cinzel',serif;
+  letter-spacing:3px;
+  color:#e6d5f7;
+}
+.silverline{
+  width:105px;
+  border-top:1px solid #e5d5f2;
+  margin:20px auto;
+  box-shadow:0 0 10px #e5d5f2;
+}
+.enter-button{
+  background:linear-gradient(120deg,#b49acb,#f4eafa,#b49acb);
+  border:1px solid #f7edff;
+  color:#30213e;
+  padding:14px 24px;
+  letter-spacing:2px;
+  box-shadow:0 0 22px #d9c3f255;
+}
+
+/* DATE HIGHLIGHT */
+.date-highlight{
+  display:inline-block;
+  padding:8px 13px;
+  border:1px solid #e4d4f399;
+  border-radius:3px;
+  background:linear-gradient(110deg,#d9c3f222,#fffaff44,#d9c3f222);
+  color:#fff2ff;
+  text-shadow:0 0 8px #e5cfff,0 0 17px #d9c3f2;
+  box-shadow:0 0 13px #d9c3f244;
+  animation:dateGlitter 2.5s ease-in-out infinite;
+}
+@keyframes dateGlitter{
+  0%,100%{box-shadow:0 0 8px #d9c3f222}
+  50%{box-shadow:0 0 20px #e8d8ff99}
+}
+
+/* MAIN INVITATION */
+#palace{
+  display:none;
+  min-height:100svh;
+  position:relative;
+  background:
+    radial-gradient(ellipse at top,#68527c 0%,#30223e 55%,#1b1425 100%);
+}
+#palace.visible{
+  display:flex;
+  flex-direction:column;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:17px 18px;
+  border-bottom:1px solid #d9c3f255;
+  background:#21172ddd;
+  flex-shrink:0;
+  position:relative;
+  z-index:2;
+}
+.brand{
+  font:17px 'Cinzel',serif;
+  color:var(--lavender);
+}
+.counter{
+  font:10px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:#e4d5f2;
+}
+
+/* CHAMBERS */
+.chamber{
+  display:none;
+  flex:1;
+  min-height:70svh;
+  padding:35px 20px 25px;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  position:relative;
+  z-index:1;
+}
+.chamber.active{
+  display:flex;
+  animation:fade 1.4s ease both;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.chamber h2{
+  font:clamp(36px,8vw,60px) 'Pinyon Script',cursive;
+  color:var(--lavender);
+  font-weight:400;
+  margin:16px 0;
+  text-shadow:0 0 15px #d9c3f255;
+}
+.chamber p{
+  max-width:570px;
+  line-height:1.9;
+  font-size:16px;
+  color:#f7efff;
+}
+.names{
+  font:clamp(65px,13vw,100px) 'Pinyon Script',cursive;
+  color:var(--lavender);
+  line-height:1.2;
+}
+.names small{
+  display:block;
+  font:italic 25px 'Playfair Display',serif;
+  color:var(--pearl);
+}
+.panel{
+  width:min(100%,570px);
+  padding:25px 18px;
+  border:1px solid #dfcbed99;
+  background:linear-gradient(140deg,#ffffff12,#d9c3f21a);
+  box-shadow:inset 0 0 35px #e7d6f512,0 8px 35px #130d1d33;
+  backdrop-filter:blur(5px);
+}
+.divine-image{
+  display:block;
+  width:100%;
+  max-width:510px;
+  height:auto;
+  max-height:48svh;
+  object-fit:contain;
+  margin:20px auto;
+  border-radius:5px;
+}
+.chamber.active .divine-image{
+  animation:cinematicZoom var(--duration,10s) ease-in-out both;
+}
+@keyframes cinematicZoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.05)}
+}
+
+/* EVENT PAGES */
+.event-chamber{
+  flex:1;
+  min-height:0;
+  width:100%;
+  padding:clamp(12px,2.5svh,24px) 16px;
+  justify-content:center;
+  align-items:center;
+}
+.event-chamber h2{
+  margin:clamp(5px,1.2svh,12px) 0;
+  line-height:1.1;
+}
+.event-tagline{
+  color:#ead9f8;
+  font:italic 15px 'Playfair Display',serif;
+  line-height:1.6;
+  margin:5px auto 14px;
+  max-width:450px;
+  text-shadow:0 2px 10px #000;
+}
+.event-chamber .panel{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(13px,2svh,20px) 16px;
+}
+.event-time{
+  order:-2;
+  display:inline-block;
+  margin:0 auto 10px;
+  padding:8px 20px;
+  border:1px solid #e5d5f299;
+  background:linear-gradient(110deg,#d9c3f222,#fffaff55,#d9c3f222);
+  color:#fff2ff;
+  font:14px 'Cinzel',serif;
+  letter-spacing:2px;
+  text-shadow:0 0 12px #e5d5f2;
+  box-shadow:0 0 12px #d9c3f244;
+}
+.event-title{
+  order:-1;
+  font:15px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:var(--lavender);
+  margin:0 auto 8px;
+}
+.event-chamber .divine-image{
+  max-height:clamp(95px,17svh,165px);
+  width:100%;
+  object-fit:contain;
+  margin:8px auto;
+}
+.event-chamber .panel p{
+  font-size:13px;
+  line-height:1.5;
+  margin:5px auto;
+}
+.event-chamber .silverline{margin:9px auto}
+.address-label{
+  font:10px 'Cinzel',serif;
+  letter-spacing:2px;
+  color:var(--lavender);
+  margin-top:12px;
+}
+.event-address{
+  font-size:13px;
+  line-height:1.7;
+  color:#eee2f7;
+  margin:6px auto 9px;
+}
+.map-link{
+  display:inline-block;
+  margin-top:5px;
+  padding:9px 13px;
+  border:1px solid #d9c3f2;
+  color:#f0e4ff;
+  text-decoration:none;
+  font:10px 'Cinzel',serif;
+  letter-spacing:1.3px;
+  transition:background .3s ease;
+}
+.map-link:hover{background:#d9c3f222}
+
+/* CLOSING */
+.replay-button{
+  display:none;
+  margin:25px auto;
+  background:linear-gradient(120deg,#b49acb,#f4eafa,#b49acb);
+  border:1px solid #f7edff;
+  color:#30213e;
+  padding:14px 25px;
+  letter-spacing:2px;
+}
+#palace.finished .replay-button{display:block}
+
+#pauseIndicator{
+  position:fixed;
+  inset:0;
+  z-index:8;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  background:#0005;
+  font:13px 'Cinzel',serif;
+  letter-spacing:3px;
+  color:var(--lavender);
+  text-shadow:0 2px 12px #000;
+}
+#palace.paused ~ #pauseIndicator{display:flex}
+
+.music{
+  position:fixed;
+  right:15px;
+  bottom:25px;
+  z-index:10;
+  border:1px solid var(--lavender);
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  background:#30223e;
+  color:var(--lavender);
+  font-size:18px;
+}
+
+/* MOBILE ALIGNMENT */
+@media(max-width:480px){
+  .topbar{padding:15px 17px}
+  .chamber{padding:22px 15px}
+  .chamber p{font-size:15px}
+  .event-chamber{
+    min-height:calc(100svh - 60px);
+    padding:10px 12px 15px;
+    justify-content:center;
+  }
+  .event-chamber h2{
+    font-size:clamp(36px,9vw,52px);
+    margin:6px 0;
+  }
+  .event-tagline{
+    font-size:14px;
+    line-height:1.45;
+    margin:3px auto 9px;
+  }
+  .event-chamber .panel{padding:12px 11px}
+  .event-time{
+    font-size:14px;
+    padding:7px 17px;
+    margin-bottom:8px;
+  }
+  .event-title{
+    font-size:14px;
+    letter-spacing:1.5px;
+    margin-bottom:6px;
+  }
+  .event-chamber .divine-image{
+    max-height:clamp(90px,15svh,140px);
+    margin:7px auto;
+  }
+  .event-chamber .panel p{
+    font-size:13px;
+    line-height:1.4;
+    margin:4px auto;
+  }
+  .event-chamber .address-label{margin-top:7px}
+  .event-address{
+    font-size:12px;
+    line-height:1.45;
+    margin:4px auto 6px;
+  }
+  .map-link{padding:7px 11px;font-size:9px}
+}
+@media(max-height:720px){
+  .event-chamber{padding-top:7px;padding-bottom:7px}
+  .event-chamber .divine-image{max-height:13svh}
+  .event-chamber .panel{padding:9px 11px}
+  .event-tagline{margin-bottom:6px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower one">✿</div>
+<div class="flower two">❀</div>
+<div class="flower three">✧</div>
+<div class="flower four">❀</div>
+
+<!-- LAVENDER PALACE ENTRANCE -->
+<div id="intro">
+  <div class="palace-doors">
+    <div class="door"></div>
+    <div class="door"></div>
+  </div>
+  <div class="intro-content">
+    <div class="eyebrow">A DREAMY CELEBRATION OF LOVE</div>
+    <h1>Sanjay & Dr. Kunica</h1>
+    <div class="silverline"></div>
+    <div class="eyebrow">JANUARY 2027</div>
+    <br><br>
+    <button class="enter-button" onclick="enterPalace()">ENTER THE CELEBRATION ✦</button>
+  </div>
+</div>
+
+<main id="palace">
+
+  <header class="topbar">
+    <div class="brand">S & K</div>
+    <div class="counter" id="counter">CHAMBER 1 / 9</div>
+  </header>
+
+  <!-- CHAMBER 1: DIVINE BLESSINGS -->
+  <section class="chamber active">
+    <div class="eyebrow">WITH DIVINE BLESSINGS</div>
+    <h2>Shiv & Parvati</h2>
+    <div class="panel">
+      <img class="divine-image" src="shiv-parvati-panigrahan.jpg"
+        alt="Shiva and Parvati Panigrahan ceremony"
+        onerror="this.style.display='none'">
+      <p>May the eternal bond of Lord Shiva and Goddess Parvati bless this sacred union with love, devotion and togetherness.</p>
+      <div class="silverline"></div>
+      <div class="eyebrow">A UNION BLESSED BY THE DIVINE</div>
+    </div>
+  </section>
+
+  <!-- CHAMBER 2: WELCOME -->
+  <section class="chamber">
+    <div class="eyebrow">A NEW CHAPTER BEGINS</div>
+    <h2>With immense joy</h2>
+    <p>Together with our families, we warmly invite you to join us as we celebrate the beginning of a beautiful journey. Your presence, blessings and love will make our special moments even more memorable.</p>
+    <div class="names">Sanjay<small>&</small>Dr. Kunica</div>
+    <div class="silverline"></div>
+    <div class="eyebrow">TWO HEARTS · ONE FOREVER</div>
+    <p>18 · 01 · 2027</p>
+  </section>
+
+  <!-- CHAMBER 3: FAMILY -->
+  <section class="chamber">
+    <div class="eyebrow">WITH THE BLESSINGS OF</div>
+    <h2>Our Families</h2>
+    <div class="panel">
+      <p>Mr. Kishor Radhawani<br>& Mrs. Rekha Radhawani</p>
+      <div class="silverline"></div>
+      <p>Mr. Bharat Vidhani<br>& Mrs. Anita Vidhani</p>
+      <div class="silverline"></div>
+      <p>In loving memory of<br>Late Mr. Shyamlal B. Radhawani<br>& Late Mrs. Rajkumari S. Radhawani</p>
+    </div>
+  </section>
+
+  <!-- CHAMBER 4: DINNER -->
+  <section class="chamber event-chamber">
+    <div class="eyebrow date-highlight">15 JANUARY 2027 · FRIDAY</div>
+    <h2>Dinner Celebration</h2>
+    <div class="event-tagline">
+      An evening of togetherness, laughter and beautiful beginnings.
+    </div>
+    <div class="panel">
+      <div class="event-time">8:00 PM</div>
+      <div class="event-title">LET'S CELEBRATE TOGETHER</div>
+      <div class="silverline"></div>
+      <p>A lovely evening with family and friends as we begin the wedding celebrations.</p>
+      <div class="address-label">VENUE</div>
+      <div class="event-address">
+        Income Tax Society Community Hall,<br>
+        Rajkot.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Income%20Tax%20Society%20Community%20Hall%2C%20Rajkot">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAMBER 5: HALDI -->
+  <section class="chamber event-chamber">
+    <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
+    <h2>Haldi Ceremony</h2>
+    <div class="event-tagline">
+      A little haldi, a lot of love… and memories painted in sunshine!
+    </div>
+    <div class="panel">
+      <div class="event-time">12:30 PM</div>
+      <div class="event-title">A DAY OF COLOURS & BLESSINGS</div>
+      <div class="silverline"></div>
+      <p>Join us for a joyful celebration filled with traditions, laughter and golden moments.</p>
+      <div class="address-label">VENUE · HOTEL PRASAVA</div>
+      <div class="event-address">Vadodara, Gujarat.</div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Hotel%20Prasava%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAMBER 6: SANGEET -->
+  <section class="chamber event-chamber">
+    <div class="eyebrow date-highlight">17 JANUARY 2027 · SUNDAY</div>
+    <h2>Sangeet</h2>
+    <div class="event-tagline">
+      Thodi masti, thoda pyaar… aaj naachega poora parivaar!
+    </div>
+    <div class="panel">
+      <div class="event-time">7:00 PM</div>
+      <div class="event-title">AN EVENING OF MUSIC & MAGIC</div>
+      <img class="divine-image" src="sangeet.jpg.JPG"
+        alt="Sangeet celebration" onerror="this.style.display='none'">
+      <p>Get ready for music, dance, laughter and unforgettable memories.</p>
+      <div class="address-label">VENUE · HOTEL PRASAVA</div>
+      <div class="event-address">Vadodara, Gujarat.</div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Hotel%20Prasava%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAMBER 7: ENGAGEMENT -->
+  <section class="chamber event-chamber">
+    <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
+    <h2>Engagement</h2>
+    <div class="event-tagline">
+      Do dil, ek vaada… aur saath nibhaane ka iraada!
+    </div>
+    <div class="panel">
+      <div class="event-time">7:00 PM</div>
+      <div class="event-title">A PROMISE OF FOREVER</div>
+      <img class="divine-image" src="engagement-rings.jpg.JPG"
+        alt="Engagement rings" onerror="this.style.display='none'">
+      <div class="address-label">VENUE · BARODA BANQUET</div>
+      <div class="event-address">
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAMBER 8: WEDDING -->
+  <section class="chamber event-chamber">
+    <div class="eyebrow date-highlight">18 JANUARY 2027 · MONDAY</div>
+    <h2>The Wedding</h2>
+    <div class="event-tagline">
+      Saat phere, saat vachan, ek janam ka nahi… har janam ka bandhan.
+    </div>
+    <div class="panel">
+      <div class="event-time">10:30 PM</div>
+      <div class="event-title">THE SACRED UNION</div>
+      <img class="divine-image" src="wedding-ceremony.jpg"
+        alt="Wedding ceremony" onerror="this.style.display='none'">
+      <p>With the blessings of our families, we begin our forever.</p>
+      <div class="address-label">VENUE · BARODA BANQUET</div>
+      <div class="event-address">
+        NH Son Avenue, Sardar Estate,<br>
+        New VIP Road, Vadodara.
+      </div>
+      <a class="map-link" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Baroda%20Banquet%2C%20NH%20Son%20Avenue%2C%20Sardar%20Estate%2C%20New%20VIP%20Road%2C%20Vadodara">
+        OPEN IN GOOGLE MAPS ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAMBER 9: CLOSING -->
+  <section class="chamber">
+    <div class="eyebrow">YOUR PRESENCE IS OUR PRESENT</div>
+    <h2>With Love</h2>
+    <div class="names">Sanjay<small>&</small>Dr. Kunica</div>
+    <div class="silverline"></div>
+    <p>With love, we invite you to be part of our forever.</p>
+    <div class="eyebrow">JANUARY 2027</div>
+    <p style="font-size:28px;color:var(--lavender)">♡</p>
+    <button class="replay-button" onclick="replayInvitation()">
+      ↻ REPLAY INVITATION
+    </button>
+  </section>
+
+</main>
+
+<div id="pauseIndicator">Ⅱ &nbsp; PAUSED · TAP TO RESUME</div>
+
+<button class="music" id="musicButton"
+  onclick="toggleMusic()" style="display:none">♫</button>
+
+<audio id="audio" src="wedding-instrumental.mp3"
+  loop preload="auto"></audio>
+
+<script>
+let current=0;
+let playing=false;
+let started=false;
+let timer=null;
+let nextAt=0;
+let remaining=6000;
+
+const chambers=[...document.querySelectorAll('.chamber')];
+const palace=document.getElementById('palace');
+const audio=document.getElementById('audio');
+
+/* CHAMBER DISPLAY DURATIONS */
+const durations=[
+  6,  // Shiv & Parvati
+  7,  // Welcome
+  9,  // Family
+  8,  // Dinner
+  8,  // Haldi
+  9,  // Sangeet
+  9,  // Engagement
+  11, // Wedding
+  0   // Closing - stays until Replay
+];
+
+function render(){
+  chambers.forEach((c,i)=>{
+    c.classList.toggle('active',i===current);
+    c.style.setProperty('--duration',durations[i]+'s');
+  });
+
+  document.getElementById('counter').textContent=
+    `CHAMBER ${current+1} / ${chambers.length}`;
+
+  palace.classList.toggle('finished',current===chambers.length-1);
+}
+
+function scheduleNext(){
+  clearTimeout(timer);
+
+  if(!playing||current===chambers.length-1){
+    if(current===chambers.length-1){
+      playing=false;
+      audio.pause();
+    }
+    return;
+  }
+
+  nextAt=Date.now()+remaining;
+
+  timer=setTimeout(()=>{
+    current++;
+    remaining=durations[current]*1000;
+    render();
+    scheduleNext();
+  },remaining);
+}
+
+function pauseInvitation(){
+  if(!started||!playing)return;
+
+  clearTimeout(timer);
+  remaining=Math.max(0,nextAt-Date.now());
+  playing=false;
+  audio.pause();
+  palace.classList.add('paused');
+}
+
+function resumeInvitation(){
+  if(!started||playing||current===chambers.length-1)return;
+
+  playing=true;
+  palace.classList.remove('paused');
+  audio.play().catch(()=>{});
+  scheduleNext();
+}
+
+function togglePlayback(){
+  if(!started||current===chambers.length-1)return;
+  if(playing)pauseInvitation();
+  else resumeInvitation();
+}
+
+function enterPalace(){
+  if(started)return;
+
+  const intro=document.getElementById('intro');
+  intro.classList.add('open');
+
+  audio.play().catch(()=>{});
+
+  setTimeout(()=>{
+    intro.style.display='none';
+    palace.classList.add('visible');
+    document.getElementById('musicButton').style.display='block';
+
+    current=0;
+    remaining=durations[0]*1000;
+    started=true;
+    playing=true;
+
+    render();
+    scheduleNext();
+  },2900);
+}
+
+function toggleMusic(){
+  audio.muted=!audio.muted;
+  updateMusic();
+}
+
+function updateMusic(){
+  document.getElementById('musicButton').textContent=
+    audio.muted?'×':'♫';
+}
+
+function replayInvitation(){
+  current=0;
+  remaining=durations[0]*1000;
+  playing=true;
+  started=true;
+
+  palace.classList.remove('finished','paused');
+
+  audio.currentTime=0;
+  audio.muted=false;
+  updateMusic();
+  audio.play().catch(()=>{});
+
+  render();
+  scheduleNext();
+}
+
+/* TAP THE PAGE TO PAUSE OR RESUME.
+   MAP LINKS AND BUTTONS KEEP THEIR OWN ACTIONS. */
+palace.addEventListener('click',(event)=>{
+  if(event.target.closest('button,a'))return;
+  togglePlayback();
+});
+
+render();
+</script>
+
+</body>
+</html>
